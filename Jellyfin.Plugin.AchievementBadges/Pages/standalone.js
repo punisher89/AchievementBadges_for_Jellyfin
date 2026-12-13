@@ -63,7 +63,7 @@
     // Translate a badge rarity label (Common, Uncommon, Rare, Epic, Legendary, Mythic).
     function trRarity(r) {
         if (r == null || r === '') return '';
-        var raw = String(r);
+        var raw = String(r).trim();
         var key = 'rarity.' + raw.toLowerCase();
         if (translations && translations[key]) return translations[key];
         return raw;
@@ -1326,16 +1326,16 @@
                 '<div id="abSaPanelQuests" class="ab-panel" style="display:none;">' +
                     '<div class="ab-panel-card">' +
                         '<div style="display:flex; align-items:center; justify-content:space-between; gap:0.6em; flex-wrap:wrap;">' +
-                            '<h3 style="margin:0;">Daily quests</h3>' +
+                            '<h3 style="margin:0;" data-i18n="quests.daily">Daily quests</h3>' +
                             '<div id="abSaDailyRerollSlot"></div>' +
                         '</div>' +
-                        '<div class="ab-muted" style="font-size:0.85em; margin:0.4em 0 0.85em;">Resets at midnight UTC. Everyone shares the same daily challenge.</div>' +
+                        '<div class="ab-muted" style="font-size:0.85em; margin:0.4em 0 0.85em;" data-i18n="quests.daily_desc">Resets at midnight UTC. Everyone shares the same daily challenge.</div>' +
                         '<div id="abSaDailyQuest" data-i18n="common.loading">Loading...</div>' +
                         '<div style="display:flex; align-items:center; justify-content:space-between; gap:0.6em; margin-top:1.6em; flex-wrap:wrap;">' +
-                            '<h3 style="margin:0;">Weekly quests</h3>' +
+                            '<h3 style="margin:0;" data-i18n="quests.weekly">Weekly quests</h3>' +
                             '<div id="abSaWeeklyRerollSlot"></div>' +
                         '</div>' +
-                        '<div class="ab-muted" style="font-size:0.85em; margin:0.4em 0 0.85em;">Resets every Monday UTC. Bigger reward, harder target.</div>' +
+                        '<div class="ab-muted" style="font-size:0.85em; margin:0.4em 0 0.85em;" data-i18n="quests.weekly_desc">Resets every Monday UTC. Bigger reward, harder target.</div>' +
                         '<div id="abSaWeeklyQuest" data-i18n="common.loading">Loading...</div>' +
                     '</div>' +
                 '</div>' +
@@ -1423,7 +1423,7 @@
                                 '<div class="ab-muted" style="font-size:0.78em; letter-spacing:0.06em; text-transform:uppercase; font-weight:600;" data-i18n="loadout.score_balance">Score balance</div>' +
                                 '<div style="display:flex; align-items:baseline; gap:0.5em; margin-top:0.25em;">' +
                                     '<div id="abSaLoadoutScore" style="font-size:2.6em; font-weight:800; background:linear-gradient(135deg,#a3b5f7,#d4c1ff); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; line-height:1;">0</div>' +
-                                    '<div class="ab-muted" style="font-size:0.9em;" data-i18n="loadout.shop.score">score</div>' +
+                                    '<div class="ab-muted" style="font-size:0.9em;" data-i18n="loadout.shop.score">' + escapeHtml(tr('loadout.shop.score', 'score')) + '</div>' +
                                 '</div>' +
                                 '<div class="ab-muted" style="font-size:0.8em; margin-top:0.4em;"><span data-i18n="loadout.lifetime_spent">Lifetime spent:</span> <span id="abSaLoadoutSpent" style="color:rgba(255,255,255,0.85); font-weight:600;">0</span></div>' +
                             '</div>' +
@@ -1606,10 +1606,12 @@
         var usedLabel  = (period === 'weekly')
             ? tr('loadout.reroll.used_weekly', 'REROLLED THIS WEEK')
             : tr('loadout.reroll.used_daily', 'REROLLED TODAY');
-        var tip        = (period === 'weekly') ? 'Reroll this week\'s quests (1 per ISO week)' : 'Reroll today\'s daily set (1 per UTC day)';
+        var tip = (period === 'weekly')
+            ? tr('loadout.reroll.tip_weekly', 'Reroll this week\'s quests (1 per ISO week)')
+            : tr('loadout.reroll.tip_daily', 'Reroll today\'s daily set (1 per UTC day)');
         if (canReroll) {
             slot.innerHTML = '<button type="button" class="ab-quest-reroll"' +
-                ' title="' + tip + '"' +
+                ' title="' + escapeHtml(tip) + '"' +
                 ' style="background:linear-gradient(180deg,#5e6ad2,#4c5bc0); color:#fff; border:none; padding:0.45em 1em; border-radius:999px; font-size:0.78em; font-weight:800; letter-spacing:0.06em; cursor:pointer; display:inline-flex; align-items:center; gap:0.4em; box-shadow:0 4px 12px rgba(94,106,210,0.45); transition:filter 150ms ease, transform 150ms ease;">' +
                 diceSvg(14) + '<span>' + tr('loadout.reroll.btn', 'REROLL SET') + '</span>' +
             '</button>';
@@ -1627,7 +1629,9 @@
             });
         } else {
             slot.innerHTML = '<span class="ab-quest-reroll-used"' +
-                ' title="Available again ' + (period === 'weekly' ? 'Monday UTC' : 'at UTC midnight') + '"' +
+                ' title="' + escapeHtml(period === 'weekly'
+                    ? tr('loadout.reroll.available_monday', 'Available again Monday UTC')
+                    : tr('loadout.reroll.available_midnight', 'Available again at UTC midnight')) + '"' +
                 ' style="background:rgba(255,255,255,0.06); color:rgba(255,255,255,0.55); border:1px solid rgba(255,255,255,0.1); padding:0.4em 0.95em; border-radius:999px; font-size:0.72em; font-weight:700; letter-spacing:0.06em; display:inline-flex; align-items:center; gap:0.35em;">' +
                 diceSvg(12) + '<span>' + usedLabel + '</span>' +
             '</span>';
@@ -1658,6 +1662,28 @@
     // --- v2.0: Loadout (Power-ups + Shop + Cosmetics) ---
     var _loSubtabInit = false;
     var _loThemeApplied = '';
+
+    function localizeLoadoutMessage(message, itemName) {
+        if (!message) return '';
+        var keys = {
+            'You already own that cosmetic.': 'loadout.msg.already_owned',
+            'Item not found in catalog.': 'loadout.msg.item_not_found',
+            'Profile not found.': 'loadout.msg.profile_not_found',
+            'You already have a Double Credit primed. Watch something first.': 'loadout.msg.double_credit_pending',
+            'Streak Freeze is consumed automatically when a day is missed. No manual use needed.': 'loadout.msg.streak_auto',
+            'Equipped.': 'loadout.equip_success',
+            'Unequipped.': 'loadout.unequip_success'
+        };
+        if (Object.prototype.hasOwnProperty.call(keys, message)) return tr(keys[message], message);
+        var match = /^Not enough score\. You have (\d+), item costs (\d+)\.$/.exec(message);
+        if (match) return tr('loadout.msg.not_enough_score', message).replace('{have}', match[1]).replace('{cost}', match[2]);
+        match = /^You don't have any (.+) to use\.$/.exec(message);
+        if (match) return tr('loadout.msg.no_powerup', message).replace('{name}', itemName || match[1]);
+        match = /^Purchased (.+)\.$/.exec(message);
+        if (match) return tr('loadout.msg.purchased', message).replace('{name}', itemName || match[1]);
+        if (/^.+ activated\.$/.test(message)) return tr('loadout.used', message);
+        return message;
+    }
 
     function loSetStatus(msg, isError) {
         var s = el('abSaLoStatus'); if (!s) return;
@@ -2016,8 +2042,8 @@
                 var type = btn.getAttribute('data-lo-use');
                 btn.disabled = true;
                 fetchJson('Plugins/AchievementBadges/users/' + userId + '/powerups/use/' + encodeURIComponent(type), 'POST', {})
-                    .then(function (r) { loSetStatus((r && r.Message) || tr('loadout.used', 'Activated.')); loadLoadout(); })
-                    .catch(function (e) { loSetStatus((e && e.message) || tr('loadout.use_failed', 'Failed'), true); btn.disabled = false; });
+                    .then(function (r) { loSetStatus(localizeLoadoutMessage(r && r.Message) || tr('loadout.used', 'Activated.')); loadLoadout(); })
+                    .catch(function (e) { loSetStatus(localizeLoadoutMessage(e && e.message, trPuName(type, '')) || tr('loadout.use_failed', 'Failed'), true); btn.disabled = false; });
             });
         });
     }
@@ -2194,11 +2220,11 @@
             } else {
                 foot = '<div class="ab-store-card-price' + (afford ? '' : ' off') + '">' +
                     '<span class="ab-store-card-price-num">' + (c.PriceScore || 0) + '</span>' +
-                    '<span class="ab-store-card-price-unit">score</span>' +
+                    '<span class="ab-store-card-price-unit">' + escapeHtml(tr('loadout.shop.score', 'score')) + '</span>' +
                 '</div>' +
                 (afford
-                    ? '<button type="button" class="ab-store-cta sm" data-lo-buy="' + (c.Id || '') + '">BUY</button>'
-                    : '<button type="button" class="ab-store-cta sm off" disabled>LOCKED</button>'
+                    ? '<button type="button" class="ab-store-cta sm" data-lo-buy="' + (c.Id || '') + '">' + escapeHtml(tr('loadout.shop.buy', 'BUY')) + '</button>'
+                    : '<button type="button" class="ab-store-cta sm off" disabled>' + escapeHtml(tr('loadout.shop.locked', 'LOCKED')) + '</button>'
                 );
             }
 
@@ -2234,8 +2260,8 @@
                 var id = btn.getAttribute('data-lo-buy');
                 btn.disabled = true;
                 fetchJson('Plugins/AchievementBadges/users/' + userId + '/shop/purchase', 'POST', { ItemId: id })
-                    .then(function (r) { loSetStatus((r && r.Message) || 'Purchased.'); loadLoadout(); })
-                    .catch(function (e) { loSetStatus((e && e.message) || 'Purchase failed', true); btn.disabled = false; });
+                    .then(function (r) { loSetStatus(localizeLoadoutMessage(r && r.Message, trCatName(id, '')) || tr('loadout.purchase_success', 'Purchased.')); loadLoadout(); })
+                    .catch(function (e) { loSetStatus(localizeLoadoutMessage(e && e.message) || tr('loadout.purchase_failed', 'Purchase failed'), true); btn.disabled = false; });
             });
         });
 
@@ -2287,7 +2313,7 @@
         var host = el('abSaLoCosmeticsBody'); if (!host) return;
         var ownedItems = ((catalog && catalog.Cosmetics) || []).filter(function (c) { return owned[c.Id]; });
         if (!ownedItems.length) {
-            host.innerHTML = '<div class="ab-muted" style="padding:1em; border:1px dashed rgba(255,255,255,0.15); border-radius:10px;">You don\'t own any cosmetics yet. Buy or earn one in the Shop tab.</div>';
+            host.innerHTML = '<div class="ab-muted" style="padding:1em; border:1px dashed rgba(255,255,255,0.15); border-radius:10px;">' + escapeHtml(tr('loadout.cos.empty', 'You don\'t own any cosmetics yet. Buy or earn one in the Shop tab.')) + '</div>';
             return;
         }
         var groups = { ProfileTheme: [], BadgeFrame: [], RankTitle: [], Avatar: [], Background: [], ProfileBorder: [] };
@@ -2359,12 +2385,12 @@
                 btn.disabled = true;
                 fetchJson('Plugins/AchievementBadges/users/' + userId + '/cosmetics/equip', 'POST', { CosmeticId: btn.getAttribute('data-lo-equip') })
                     .then(function (r) {
-                        loSetStatus((r && r.Message) || 'Equipped.');
+                        loSetStatus(localizeLoadoutMessage(r && r.Message) || tr('loadout.equip_success', 'Equipped.'));
                         if (r) applyEquippedThemeStd(r.EquippedThemeId);
                         loadV2Cosmetics(true).then(function () { reapplyV2Visuals(); });
                         loadLoadout();
                     })
-                    .catch(function (e) { loSetStatus((e && e.message) || 'Equip failed', true); btn.disabled = false; });
+                    .catch(function (e) { loSetStatus(localizeLoadoutMessage(e && e.message) || tr('loadout.equip_failed', 'Equip failed'), true); btn.disabled = false; });
             });
         });
         host.querySelectorAll('button[data-lo-unequip]').forEach(function (btn) {
@@ -2372,12 +2398,12 @@
                 btn.disabled = true;
                 fetchJson('Plugins/AchievementBadges/users/' + userId + '/cosmetics/unequip?kind=' + encodeURIComponent(btn.getAttribute('data-lo-unequip')), 'POST', {})
                     .then(function (r) {
-                        loSetStatus((r && r.Message) || 'Unequipped.');
+                        loSetStatus(localizeLoadoutMessage(r && r.Message) || tr('loadout.unequip_success', 'Unequipped.'));
                         applyEquippedThemeStd(null);
                         loadV2Cosmetics(true).then(function () { reapplyV2Visuals(); });
                         loadLoadout();
                     })
-                    .catch(function (e) { loSetStatus((e && e.message) || 'Unequip failed', true); btn.disabled = false; });
+                    .catch(function (e) { loSetStatus(localizeLoadoutMessage(e && e.message) || tr('loadout.unequip_failed', 'Unequip failed'), true); btn.disabled = false; });
             });
         });
     }
@@ -2991,7 +3017,7 @@
                 '<div class="ab-feed-icon ' + rarityClass(b.Rarity) + '">' + icon(b.Icon) + '</div>' +
                 '<div class="ab-feed-body">' +
                     '<div class="ab-feed-text"><strong>' + escapeHtml(b.Title) + '</strong></div>' +
-                    '<div class="ab-feed-meta"><span class="' + rarityClass(b.Rarity) + '">' + b.Rarity + '</span> · ' + when + '</div>' +
+                    '<div class="ab-feed-meta"><span class="' + rarityClass(b.Rarity) + '">' + escapeHtml(trRarity(b.Rarity)) + '</span> · ' + when + '</div>' +
                 '</div>' +
             '</div>';
         }).join('');
@@ -3317,7 +3343,7 @@
             equipped.slice(0, 5).map(function (b) {
                 var color = LB_RARITY_COLORS[(b.Rarity || '').toLowerCase()] || '#9fb3c8';
                 var iconName = safeIcon(b.Icon);
-                return '<span title="' + escapeHtml(b.Title || '') + ' (' + escapeHtml(b.Rarity || '') + ')" ' +
+                return '<span title="' + escapeHtml(b.Title || '') + ' (' + escapeHtml(trRarity(b.Rarity)) + ')" ' +
                     'style="width:' + px + 'px;height:' + px + 'px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;' +
                     'background:' + color + '26;border:1.5px solid ' + color + ';box-shadow:0 0 8px ' + color + '55;">' +
                     '<span class="material-icons" style="font-family:Material Icons;font-size:' + Math.max(10, px - 6) + 'px;line-height:1;color:#fff;">' + iconName + '</span>' +
@@ -3402,7 +3428,7 @@
         var scFrame = (v2EquippedFrameId && v2EquippedFrameId !== 'frame-default') ? ' ' + v2EquippedFrameId : '';
         badges.forEach(function (b) {
             var c = document.createElement('div'); c.className = 'ab-sc-card' + scFrame;
-            c.innerHTML = '<div class="ab-sc-icon">' + icon(b.Icon) + '</div><div><div style="font-weight:700;">' + escapeHtml(b.Title) + '</div><div class="' + rarityClass(b.Rarity) + '" style="font-size:0.88em;">' + escapeHtml(b.Rarity) + '</div></div>';
+            c.innerHTML = '<div class="ab-sc-icon">' + icon(b.Icon) + '</div><div><div style="font-weight:700;">' + escapeHtml(b.Title) + '</div><div class="' + rarityClass(b.Rarity) + '" style="font-size:0.88em;">' + escapeHtml(trRarity(b.Rarity)) + '</div></div>';
             sc.appendChild(c);
         });
     }
@@ -3420,7 +3446,7 @@
             var c = document.createElement('div');
             c.className = 'ab-card' + frameCls;
             c.setAttribute('data-badge-id', b.Id);
-            c.innerHTML = '<div class="ab-card-h"><div class="ab-card-icon">' + icon(b.Icon) + '</div><div style="flex:1;"><div class="ab-card-title">' + escapeHtml(b.Title) + '</div><div class="ab-card-meta ' + rarityClass(b.Rarity) + '">' + escapeHtml(b.Rarity) + '</div></div></div>' +
+            c.innerHTML = '<div class="ab-card-h"><div class="ab-card-icon">' + icon(b.Icon) + '</div><div style="flex:1;"><div class="ab-card-title">' + escapeHtml(b.Title) + '</div><div class="ab-card-meta ' + rarityClass(b.Rarity) + '">' + escapeHtml(trRarity(b.Rarity)) + '</div></div></div>' +
                 '<div class="ab-footer"><div class="ab-unlocked">' + tr('badge.equipped_state', 'Equipped') + '</div><button type="button" class="ab-btn">' + tr('badge.unequip', 'Unequip') + '</button></div>';
             c.querySelector('button').addEventListener('click', function () { doUnequip(b.Id); });
             row.appendChild(c);
@@ -3775,6 +3801,7 @@
                             '<option value="de"' + (prefLang === 'de' ? ' selected' : '') + '>' + tr('settings.language_de', 'Deutsch') + '</option>' +
                             '<option value="it"' + (prefLang === 'it' ? ' selected' : '') + '>' + tr('settings.language_it', 'Italiano') + '</option>' +
                             '<option value="nl"' + (prefLang === 'nl' ? ' selected' : '') + '>' + tr('settings.language_nl', 'Nederlands') + '</option>' +
+                            '<option value="ru"' + (prefLang === 'ru' ? ' selected' : '') + '>' + tr('settings.language_ru', 'Русский') + '</option>' +
                             '<option value="pt"' + (prefLang === 'pt' ? ' selected' : '') + '>' + tr('settings.language_pt', 'Português') + '</option>' +
                             '<option value="zh"' + (prefLang === 'zh' ? ' selected' : '') + '>' + tr('settings.language_zh', '中文') + '</option>' +
                             '<option value="ja"' + (prefLang === 'ja' ? ' selected' : '') + '>' + tr('settings.language_ja', '日本語') + '</option>' +
@@ -3866,7 +3893,7 @@
                     // Resolve the chosen language now (honor "default" -> admin).
                     var chosen = sel.value;
                     var pc = publicConfigGlobal || {};
-                    var adminLang = (pc.DefaultLanguage || pc.defaultLanguage || 'en').toString().toLowerCase();
+                    var adminLang = (pc.DefaultLanguage || pc.defaultLanguage || 'ru').toString().toLowerCase();
                     var eff = (!chosen || chosen === 'default') ? adminLang : chosen;
                     // Keep the local prefs in sync with the user's choice.
                     prefs.Language = chosen;
@@ -3996,7 +4023,7 @@
             var eta = badgeEtaMap[b.Id];
             var etaText = eta && eta.DaysRemaining != null ? '\u00b7 ' + tr('common.eta', 'ETA ~') + eta.DaysRemaining + tr('common.day_suffix', 'd') : '';
             return '<div class="ab-goal-card ' + rarityClass(b.Rarity) + '-border" data-badge="' + b.Id + '">' +
-                '<div class="ab-goal-label ' + rarityClass(b.Rarity) + '">' + (b.Rarity || '') + '</div>' +
+                '<div class="ab-goal-label ' + rarityClass(b.Rarity) + '">' + escapeHtml(trRarity(b.Rarity)) + '</div>' +
                 '<div class="ab-goal-text">' + escapeHtml(b.Title || '') + '</div>' +
                 '<div class="ab-goal-meta">' + cur + ' / ' + tar + ' (' + pct + '%) ' + etaText + '</div>' +
                 '<div style="height:4px; border-radius:2px; background:rgba(255,255,255,0.08); margin-top:0.5em; overflow:hidden;">' +
@@ -4189,15 +4216,15 @@
 
         // Resolve effective language: user preference wins ("default" means
         // fall back to admin-configured DefaultLanguage from public-config).
-        // We kick this off early but don't block other requests on it.
-        Promise.all([
+        // Fetch in parallel and wait for translations before rendering.
+        var languageReady = Promise.all([
             fetchJson('Plugins/AchievementBadges/users/' + userId + '/preferences').catch(function () { return null; }),
             fetchJson('Plugins/AchievementBadges/public-config').catch(function () { return null; })
         ]).then(function (parts) {
             var p = parts[0] || {};
             var cfg = parts[1] || {};
             var userLang = (p.Language || p.language || 'default').toString().toLowerCase();
-            var adminLang = (cfg.DefaultLanguage || cfg.defaultLanguage || 'en').toString().toLowerCase();
+            var adminLang = (cfg.DefaultLanguage || cfg.defaultLanguage || 'ru').toString().toLowerCase();
             var effective = (userLang === 'default' || !userLang) ? adminLang : userLang;
             return loadTranslations(effective).then(function () {
                 applyStaticTranslations();
@@ -4236,7 +4263,8 @@
             fetchJson('Plugins/AchievementBadges/users/' + userId + '/bank').catch(function () { return null; }),
             fetchJson('Plugins/AchievementBadges/users/' + userId + '/badge-eta').catch(function () { return null; }),
             fetchJson('Plugins/AchievementBadges/users/' + userId + '/streak-calendar?weeks=53').catch(function () { return null; }),
-            fetchJson('Plugins/AchievementBadges/users/' + userId + '/preferences').catch(function () { return null; })
+            fetchJson('Plugins/AchievementBadges/users/' + userId + '/preferences').catch(function () { return null; }),
+            languageReady
         ]).then(function (results) {
             var badges = results[0], summary = results[1], equipped = results[2], lb = results[3], stats = results[4], rank = results[5];
             var titleData = results[6], bankData = results[7], etaData = results[8], streakData = results[9], prefsData = results[10];
@@ -4258,12 +4286,13 @@
             // Title display under hero name
             equippedTitleId = null;
             if (titleData && titleData.Title) {
-                equippedTitleId = badges.find(function (b) { return b.Title === titleData.Title; })
-                    ? badges.find(function (b) { return b.Title === titleData.Title; }).Id : null;
+                equippedTitleId = titleData.BadgeId || null;
+                var titleBadge = badges.find(function (b) { return b.Id === equippedTitleId; });
+                var equippedTitle = titleBadge ? titleBadge.Title : titleData.Title;
                 var titleEl = el('abSaTitleDisplay');
                 if (titleEl) {
                     titleEl.style.display = 'block';
-                    titleEl.innerHTML = '<span class="material-icons" style="font-size:0.9em;vertical-align:middle;">military_tech</span> ' + escapeHtml(titleData.Title);
+                    titleEl.innerHTML = '<span class="material-icons" style="font-size:0.9em;vertical-align:middle;">military_tech</span> ' + escapeHtml(equippedTitle);
                     titleEl.className = 'ab-title-display ' + rarityClass(titleData.Rarity);
                 }
             } else {
@@ -4736,7 +4765,7 @@
             var cfg = values[0] || {};
             var prefs = values[1] || {};
             var chosen = (prefs.Language || prefs.language || 'default').toString().toLowerCase();
-            var adminLanguage = (cfg.DefaultLanguage || cfg.defaultLanguage || 'en').toString().toLowerCase();
+            var adminLanguage = (cfg.DefaultLanguage || cfg.defaultLanguage || 'ru').toString().toLowerCase();
             var effectiveLanguage = !chosen || chosen === 'default' ? adminLanguage : chosen;
             return loadTranslations(effectiveLanguage).catch(function () { return {}; }).then(function () {
                 renderNativeNavigationSettings(findNativeUserSettingsHost(), prefs);

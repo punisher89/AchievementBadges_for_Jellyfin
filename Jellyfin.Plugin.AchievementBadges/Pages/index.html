@@ -1626,12 +1626,13 @@ font-size:0.88em;
                                 <option value="de">Deutsch</option>
                                 <option value="it">Italiano</option>
                                 <option value="nl">Nederlands</option>
+                                <option value="ru">Русский</option>
                                 <option value="pt">Português</option>
                                 <option value="ja">日本語</option>
                                 <option value="zh">中文</option>
                             </select>
                         </div>
-                        <div id="abStyleToggleHost" role="group" aria-label="Visual style"></div>
+                        <div id="abStyleToggleHost" role="group" aria-label="Visual style" data-i18n-aria-label="settings.visual_style"></div>
                     </div>
                 </div>
                 <script>
@@ -2109,6 +2110,7 @@ font-size:0.88em;
                                 <option value="de">Deutsch</option>
                                 <option value="it">Italiano</option>
                                 <option value="nl">Nederlands</option>
+                                <option value="ru">Русский</option>
                                 <option value="pt">Português</option>
                                 <option value="zh">中文</option>
                                 <option value="ja">日本語</option>
@@ -2451,8 +2453,8 @@ font-size:0.88em;
             if (stored) return stored;
         } catch (e) { /* ignore */ }
         var nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase().slice(0, 2);
-        var supported = ['en','fr','es','de','it','nl','pt','zh','ja'];
-        return supported.indexOf(nav) >= 0 ? nav : 'en';
+        var supported = ['en','fr','es','de','it','nl','pt','ru','zh','ja'];
+        return supported.indexOf(nav) >= 0 ? nav : 'ru';
     }
     function apply(dict) {
         if (!dict) return;
@@ -2487,6 +2489,10 @@ font-size:0.88em;
             var tk = tNodes[t].getAttribute('data-i18n-title');
             if (tk && dict[tk]) tNodes[t].setAttribute('title', dict[tk]);
         }
+        document.querySelectorAll('[data-i18n-aria-label]').forEach(function (node) {
+            var key = node.getAttribute('data-i18n-aria-label');
+            node.setAttribute('aria-label', dict[key] || 'Visual style');
+        });
         // Now that the translation dict has landed, re-fetch any server-rendered
         // badge lists so they come back in the new language too (the catalog
         // /admin/badge-catalog accepts ?lang=; we pass the freshly-resolved
@@ -2573,7 +2579,7 @@ font-size:0.88em;
         try { loadForLang(pickLang()).catch(function () {}); } catch (e) {}
 
         waitForApiClient(5000).then(function (apiClient) {
-            var adminLang = 'en';
+            var adminLang = 'ru';
             var userId = '';
             try {
                 if (apiClient && typeof apiClient.getCurrentUserId === 'function') {
@@ -4524,7 +4530,7 @@ font-size:0.88em;
             document.getElementById('abFcDisabledBadgeCategories').value = (c.DisabledBadgeCategories || []).join(', ');
             document.getElementById('abFcWelcomeMessage').value = c.WelcomeMessage || '';
             var dlSel = document.getElementById('abFcDefaultLanguage');
-            if (dlSel) dlSel.value = (c.DefaultLanguage || 'en');
+            if (dlSel) dlSel.value = (c.DefaultLanguage || 'ru');
             var uiSel = document.getElementById('abFcDefaultUiStyle');
             if (uiSel) uiSel.value = (c.DefaultUiStyle === 'revamp' ? 'revamp' : 'classic');
             var forceUiEl = document.getElementById('abFcForceDefaultUiStyle');
@@ -4651,7 +4657,7 @@ font-size:0.88em;
             RestrictBadgeVisibility: document.getElementById('abFcRestrictBadgeVisibility').checked,
             DisabledBadgeCategories: categories,
             WelcomeMessage: document.getElementById('abFcWelcomeMessage').value || '',
-            DefaultLanguage: (document.getElementById('abFcDefaultLanguage') || {}).value || 'en',
+            DefaultLanguage: (document.getElementById('abFcDefaultLanguage') || {}).value || 'ru',
             DefaultUiStyle: (document.getElementById('abFcDefaultUiStyle') || {}).value === 'revamp' ? 'revamp' : 'classic',
             ForceDefaultUiStyle: !!(document.getElementById('abFcForceDefaultUiStyle') || {}).checked,
             DefaultToastPosition: (document.getElementById('abFcDefaultToastPosition') || {}).value || 'top-right',

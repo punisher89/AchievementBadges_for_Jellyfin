@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{language}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Achievement Profile Card</title>
+<title>{{label:profile_card.title|Achievement Profile Card}}</title>
 <style>
   /* Console-style profile card, in the spirit of the Xbox / PlayStation
      dashboards: restrained and systematic. The rank tier colour is the only
@@ -131,14 +131,14 @@
 </head>
 <body class="{{bodyClass}}">
 {{bgLayerHtml}}
-  <a class="ab-back-btn" href="{{root}}web/index.html#/achievements" aria-label="Back to Jellyfin">
+  <a class="ab-back-btn" href="{{root}}web/index.html#/achievements" aria-label="{{label:profile_card.back|Back to Jellyfin}}">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
   </a>
 
   <div class="card">
     <div class="sys">
-      <span>Achievements</span>
-      <span class="tier">RANK&nbsp;<b>{{tierName}}</b></span>
+      <span>{{label:profile_card.achievements|Achievements}}</span>
+      <span class="tier">{{label:profile_card.rank|RANK}}&nbsp;<b>{{tierName}}</b></span>
     </div>
     <div class="pad">
       <div class="prof">
@@ -146,30 +146,30 @@
         <div class="who">
           <div class="name">{{userName}}</div>
           <div class="ctitle">{{customTitle}}</div>
-          <div class="sub"><b>{{unlocked}}</b> of <b>{{total}}</b> badges unlocked</div>
+          <div class="sub"><b>{{unlocked}}</b> {{label:profile_card.out_of|of}} <b>{{total}}</b> {{label:profile_card.badge_unlock_label|badges unlocked}}</div>
         </div>
-        <div class="compl"><div class="n">{{percentage}}%</div><div class="k">Complete</div></div>
+        <div class="compl"><div class="n">{{percentage}}%</div><div class="k">{{label:profile_card.completion|Complete}}</div></div>
       </div>
 
       <div class="gs">
-        <div class="val"><span class="num">{{score}}</span><span class="u">Score</span></div>
-        <div class="goal"><div class="g2">Next rank</div><div class="g1">{{nextTierLabel}}</div></div>
+        <div class="val"><span class="num">{{score}}</span><span class="u">{{label:profile_card.score|Score}}</span></div>
+        <div class="goal"><div class="g2">{{label:profile_card.next_rank|Next rank}}</div><div class="g1">{{nextTierLabel}}</div></div>
       </div>
 
       <div class="prog">
         <div class="bar"><div class="fill"></div></div>
-        <div class="lab"><span>Rank progress</span><span><b>{{progressToNext}}%</b></span></div>
+        <div class="lab"><span>{{label:profile_card.rank_progress|Rank progress}}</span><span><b>{{progressToNext}}%</b></span></div>
       </div>
 
       <div class="stats">
-        <div class="st"><div class="v">{{currentStreak}}</div><div class="l">Day streak</div></div>
-        <div class="st"><div class="v">{{bestStreak}}</div><div class="l">Best streak</div></div>
-        <div class="st"><div class="v">{{recapMovies}}</div><div class="l">Films 30d</div></div>
-        <div class="st"><div class="v">{{recapEpisodes}}</div><div class="l">Eps 30d</div></div>
-        <div class="st"><div class="v">{{recapUnlocks}}</div><div class="l">Unlocks 30d</div></div>
+        <div class="st"><div class="v">{{currentStreak}}</div><div class="l">{{label:profile_card.day_streak|Day streak}}</div></div>
+        <div class="st"><div class="v">{{bestStreak}}</div><div class="l">{{label:profile_card.best_streak|Best streak}}</div></div>
+        <div class="st"><div class="v">{{recapMovies}}</div><div class="l">{{label:profile_card.recent_films|Films 30d}}</div></div>
+        <div class="st"><div class="v">{{recapEpisodes}}</div><div class="l">{{label:profile_card.recent_episodes|Eps 30d}}</div></div>
+        <div class="st"><div class="v">{{recapUnlocks}}</div><div class="l">{{label:profile_card.recent_unlocks|Unlocks 30d}}</div></div>
       </div>
 
-      <div class="eqh">Equipped</div>
+      <div class="eqh">{{label:profile_card.equipped|Equipped}}</div>
       <div class="eq {{frameClass}}">{{equippedHtml}}</div>
     </div>
   </div>

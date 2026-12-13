@@ -2,6 +2,7 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Text.Json;
+using Jellyfin.Plugin.AchievementBadges.Configuration;
 using Jellyfin.Plugin.AchievementBadges.Models;
 
 namespace Jellyfin.Plugin.AchievementBadges.Helpers;
@@ -22,7 +23,7 @@ public static class BadgeLocalizer
 
     private static readonly HashSet<string> _supported = new(StringComparer.OrdinalIgnoreCase)
     {
-        "en", "fr", "es", "de", "it", "nl", "pt", "zh", "ja"
+        "en", "fr", "es", "de", "it", "nl", "pt", "ru", "zh", "ja"
     };
 
     private sealed class Entry
@@ -31,12 +32,12 @@ public static class BadgeLocalizer
         public string? description { get; set; }
     }
 
-    private static string NormalizeLang(string? lang)
+    internal static string NormalizeLang(string? lang)
     {
         var l = (lang ?? "").Trim().ToLowerInvariant();
         if (string.IsNullOrEmpty(l) || l == "default")
         {
-            l = Plugin.Instance?.Configuration?.DefaultLanguage ?? "en";
+            l = Plugin.Instance?.Configuration?.DefaultLanguage ?? PluginConfiguration.DefaultUiLanguage;
             l = l.ToLowerInvariant();
         }
         if (!_supported.Contains(l)) l = "en";

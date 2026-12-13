@@ -194,7 +194,7 @@ public class AchievementBadgeService : IDisposable
         }
     }
 
-    public object GetActivityFeed(int page = 1, int pageSize = 20, string? filterUserId = null, string? requestingUserId = null)
+    public object GetActivityFeed(int page = 1, int pageSize = 20, string? filterUserId = null, string? requestingUserId = null, string? language = "en")
     {
         var config = Plugin.Instance?.Configuration;
         if (config != null && !config.ActivityFeedEnabled)
@@ -240,7 +240,7 @@ public class AchievementBadgeService : IDisposable
                     UserId = e.UserId,
                     UserName = e.UserName,
                     BadgeId = e.Badge.Id,
-                    Title = e.Badge.Title,
+                    Title = BadgeLocalizer.Lookup(e.Badge.Id, language).title ?? e.Badge.Title,
                     Rarity = e.Badge.Rarity,
                     Icon = e.Badge.Icon,
                     Category = e.Badge.Category
@@ -855,7 +855,7 @@ public class AchievementBadgeService : IDisposable
             if (!_userProfiles.TryGetValue(userId, out var profile)) return new { };
             if (string.IsNullOrEmpty(profile.EquippedTitleBadgeId)) return new { Title = (string?)null };
             var badge = profile.Badges.FirstOrDefault(b => b.Id.Equals(profile.EquippedTitleBadgeId, StringComparison.OrdinalIgnoreCase));
-            return new { Title = badge?.Title, Rarity = badge?.Rarity };
+            return new { BadgeId = badge?.Id, Title = badge?.Title, Rarity = badge?.Rarity };
         }
     }
 
@@ -1427,7 +1427,7 @@ public class AchievementBadgeService : IDisposable
         return all;
     }
 
-    public List<AchievementBadge> GetBadgesForUser(string userId)
+    public List<AchievementBadge> GetBadgesForUser(string userId, string? language = null)
     {
         userId = NormalizeUserId(userId);
         lock (_lock)
@@ -1435,7 +1435,7 @@ public class AchievementBadgeService : IDisposable
             var profile = GetOrCreateProfile(userId);
             EvaluateBadges(profile, userId);
             Save();
-            return GetEnabledBadgeClones(profile);
+            return GetEnabledBadgeClones(profile, language);
         }
     }
 
@@ -1490,7 +1490,8 @@ public class AchievementBadgeService : IDisposable
             if (isSecret && !clone.Unlocked)
             {
                 clone.Title = "???";
-                clone.Description = "Hidden achievement — keep watching to discover it.";
+                clone.Description = UiLocalizer.Text(profile.Preferences?.Language, "badge.hidden_description",
+                    "Hidden achievement — keep watching to discover it.");
                 clone.Icon = "help";
             }
             else if (spoilerMode && !clone.Unlocked)
@@ -1502,7 +1503,7 @@ public class AchievementBadgeService : IDisposable
         }
     }
 
-    public List<AchievementBadge> GetEquippedBadges(string userId)
+    public List<AchievementBadge> GetEquippedBadges(string userId, string? language = null)
     {
         userId = NormalizeUserId(userId);
         lock (_lock)
@@ -1510,13 +1511,7 @@ public class AchievementBadgeService : IDisposable
             var profile = GetOrCreateProfile(userId);
             EvaluateBadges(profile, userId);
 
-            // Localize titles/descriptions to the user's preferred language
-            // (the rest of the badge-fetch endpoints go through GetEnabledBadgeClones
-            // which already calls BadgeLocalizer, but GetEquippedBadges was
-            // shipping raw English text — so changing language in settings
-            // would flip all UI strings to French/Portuguese/etc. but the
-            // equipped-badges row would stay English until next unlock).
-            var lang = profile.Preferences?.Language;
+            var lang = string.IsNullOrWhiteSpace(language) ? profile.Preferences?.Language : language;
             var equipped = profile.EquippedBadgeIds
                 .Where(IsBadgeEnabled)
                 .Select(id => profile.Badges.FirstOrDefault(b => b.Id.Equals(id, StringComparison.OrdinalIgnoreCase)))
@@ -4116,7 +4111,7 @@ public class AchievementBadgeService : IDisposable
         }
     }
 
-    private List<AchievementBadge> GetEnabledBadgeClones(UserAchievementProfile profile)
+    private List<AchievementBadge> GetEnabledBadgeClones(UserAchievementProfile profile, string? language = null)
     {
         var defsById = GetActiveDefinitions()
             .ToDictionary(d => d.Id, d => d, StringComparer.OrdinalIgnoreCase);
@@ -4128,7 +4123,7 @@ public class AchievementBadgeService : IDisposable
         var adminForceExtremeSpoiler = Plugin.Instance?.Configuration?.ForceExtremeSpoilerMode ?? false;
         var extremeSpoilerMode = userExtremeSpoiler || adminForceExtremeSpoiler;
         var disabledCategories = Plugin.Instance?.Configuration?.DisabledBadgeCategories;
-        var lang = profile.Preferences?.Language ?? "default";
+        var lang = string.IsNullOrWhiteSpace(language) ? profile.Preferences?.Language : language;
 
         var result = new List<AchievementBadge>();
         foreach (var b in profile.Badges)
@@ -4149,7 +4144,8 @@ public class AchievementBadgeService : IDisposable
             if (isSecret && !clone.Unlocked)
             {
                 clone.Title = "???";
-                clone.Description = "Hidden achievement — keep watching to discover it.";
+                clone.Description = UiLocalizer.Text(lang, "badge.hidden_description",
+                    "Hidden achievement — keep watching to discover it.");
                 clone.Icon = "help";
             }
             else if (spoilerMode && !clone.Unlocked)

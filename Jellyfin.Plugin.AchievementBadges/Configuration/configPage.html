@@ -2,7 +2,7 @@
      data-require="emby-input,emby-checkbox,emby-button">
     <div data-role="content">
         <div class="content-primary">
-            <h2>Achievement Badges Settings</h2>
+            <h2 data-ab-config-text="config.title">Achievement Badges Settings</h2>
             <style>
                 #AchievementBadgesUserSelect {
                     max-width: 360px;
@@ -17,183 +17,183 @@
             </style>
 
                 <details open>
-                    <summary>General</summary>
+                    <summary data-ab-config-text="config.general">General</summary>
                     <div class="detailSection">
                         <div class="inputContainer">
                             <label class="emby-checkbox-label">
                                 <input type="checkbox" id="Enabled" is="emby-checkbox" />
-                                <span>Enable plugin</span>
+                                <span data-ab-config-text="config.enable">Enable plugin</span>
                             </label>
                         </div>
                         <div class="inputContainer">
                             <label class="emby-checkbox-label">
                                 <input type="checkbox" id="ShowOnUserHome" is="emby-checkbox" />
-                                <span>Show on user home</span>
+                                <span data-ab-config-text="config.user_home">Show on user home</span>
                             </label>
                         </div>
                         <div class="inputContainer">
                             <label class="emby-checkbox-label">
                                 <input type="checkbox" id="EnableDebugEndpoints" is="emby-checkbox" />
-                                <span>Enable debug API endpoints</span>
+                                <span data-ab-config-text="config.debug">Enable debug API endpoints</span>
                             </label>
                         </div>
                         <div class="inputContainer">
-                            <label class="inputLabel" for="MinimumPlaySecondsForCompletion">Minimum play seconds for completion</label>
+                            <label class="inputLabel" for="MinimumPlaySecondsForCompletion" data-ab-config-text="config.min_play">Minimum play seconds for completion</label>
                             <input type="number" id="MinimumPlaySecondsForCompletion" is="emby-input" min="0" />
-                            <div class="fieldDescription">Number of seconds a session must last to count as a play completion.</div>
+                            <div class="fieldDescription" data-ab-config-text="config.min_play_desc">Number of seconds a session must last to count as a play completion.</div>
                         </div>
                     </div>
                 </details>
 
                 <details>
-                    <summary>Page integrations</summary>
+                    <summary data-ab-config-text="config.integrations">Page integrations</summary>
                     <div class="detailSection">
-                        <p class="fieldDescription" style="margin-top:0;">
+                        <p class="fieldDescription" style="margin-top:0;" data-ab-config-text="config.integrations_desc">
                             These optional hosts reuse the stock Achievements page. The stock page always remains available.
                         </p>
                         <div class="inputContainer">
                             <label class="emby-checkbox-label">
                                 <input type="checkbox" id="EnableCustomTabsIntegration" is="emby-checkbox" />
-                                <span>Enable Custom Tabs host</span>
+                                <span data-ab-config-text="config.custom_tabs">Enable Custom Tabs host</span>
                             </label>
-                            <div class="fieldDescription">Saving installs or repairs one Achievements entry in Custom Tabs. Existing tabs are preserved; restart Jellyfin afterward.</div>
+                            <div class="fieldDescription" data-ab-config-text="config.custom_tabs_desc">Saving installs or repairs one Achievements entry in Custom Tabs. Existing tabs are preserved; restart Jellyfin afterward.</div>
                         </div>
                         <div class="inputContainer">
-                            <label class="inputLabel" for="CustomTabsMarker">Custom Tabs HTML</label>
+                            <label class="inputLabel" for="CustomTabsMarker" data-ab-config-text="config.custom_tabs_html">Custom Tabs HTML</label>
                             <textarea id="CustomTabsMarker" is="emby-input" rows="2" readonly>&lt;div data-achievement-badges-host="custom-tabs"&gt;&lt;/div&gt;</textarea>
                             <button is="emby-button" type="button" class="raised emby-button" style="margin-top:.5em;"
                                     onclick="AchievementBadgesConfig.copyCustomTabsMarker()">
-                                <span>Copy marker</span>
+                                <span data-ab-config-text="config.copy_marker">Copy marker</span>
                             </button>
                             <span id="CustomTabsCopyStatus" class="fieldDescription" style="margin-left:.5em;"></span>
                         </div>
                         <div class="inputContainer">
                             <label class="emby-checkbox-label">
                                 <input type="checkbox" id="EnablePluginPagesIntegration" is="emby-checkbox" />
-                                <span>Register with Plugin Pages</span>
+                                <span data-ab-config-text="config.plugin_pages">Register with Plugin Pages</span>
                             </label>
-                            <div class="fieldDescription">Requires the Plugin Pages plugin. Restart Jellyfin after changing this option.</div>
+                            <div class="fieldDescription" data-ab-config-text="config.plugin_pages_desc">Requires the Plugin Pages plugin. Restart Jellyfin after changing this option.</div>
                         </div>
                         <div class="inputContainer">
                             <label class="emby-checkbox-label">
                                 <input type="checkbox" id="EnableUserMenuShortcut" is="emby-checkbox" />
-                                <span>Add an Achievements shortcut near the user/profile menu</span>
+                                <span data-ab-config-text="config.user_menu">Add an Achievements shortcut near the user/profile menu</span>
                             </label>
-                            <div class="fieldDescription">Adds a small trophy shortcut in Jellyfin's header without replacing any stock menu item.</div>
+                            <div class="fieldDescription" data-ab-config-text="config.user_menu_desc">Adds a small trophy shortcut in Jellyfin's header without replacing any stock menu item.</div>
                         </div>
                     </div>
                 </details>
 
                 <details>
-                    <summary>Toasts &amp; Widgets</summary>
+                    <summary data-ab-config-text="config.toasts_widgets">Toasts &amp; Widgets</summary>
                     <div class="detailSection">
                         <div class="inputContainer">
                             <label class="emby-checkbox-label">
                                 <input type="checkbox" id="EnableUnlockToasts" is="emby-checkbox" />
-                                <span>Enable unlock toasts</span>
+                                <span data-ab-config-text="config.unlock_toasts">Enable unlock toasts</span>
                             </label>
                         </div>
                         <div class="inputContainer">
                             <label class="emby-checkbox-label">
                                 <input type="checkbox" id="EnableHomeWidget" is="emby-checkbox" />
-                                <span>Enable home widget</span>
+                                <span data-ab-config-text="config.home_widget">Enable home widget</span>
                             </label>
                         </div>
                         <div class="inputContainer">
                             <label class="emby-checkbox-label">
                                 <input type="checkbox" id="EnableItemDetailRibbon" is="emby-checkbox" />
-                                <span>Enable item detail ribbon</span>
+                                <span data-ab-config-text="config.detail_ribbon">Enable item detail ribbon</span>
                             </label>
                         </div>
                         <div class="inputContainer">
                             <div style="display:flex;gap:.65em;flex-wrap:wrap;">
                                 <button is="emby-button" type="button" class="raised emby-button"
                                         onclick="AchievementBadgesConfig.testDescriptionToast()">
-                                    <span>Test description toast</span>
+                                    <span data-ab-config-text="config.test_description">Test description toast</span>
                                 </button>
                                 <button is="emby-button" type="button" class="raised emby-button"
                                         onclick="AchievementBadgesConfig.testUnlockBatch()">
-                                    <span>Test 10 unlocks</span>
+                                    <span data-ab-config-text="config.test_batch">Test 10 unlocks</span>
                                 </button>
                             </div>
-                            <div class="fieldDescription">Preview one description toast, or send ten synthetic unlocks through the current admin user's grouped/individual toast setting. Test unlocks do not change achievement data.</div>
+                            <div class="fieldDescription" data-ab-config-text="config.test_toast_desc">Preview one description toast, or send ten synthetic unlocks through the current admin user's grouped/individual toast setting. Test unlocks do not change achievement data.</div>
                         </div>
                     </div>
                 </details>
 
                 <details>
-                    <summary>🛡 Integrity &amp; anti-abuse</summary>
+                    <summary data-ab-config-text="config.integrity">🛡 Integrity &amp; anti-abuse</summary>
                     <div class="detailSection">
-                        <p class="fieldDescription" style="margin-top:0;">
+                        <p class="fieldDescription" style="margin-top:0;" data-ab-config-text="config.integrity_desc">
                             v1.9.8 anti-abuse controls. The playback-credit gate (80% real-watch required, position seeks excluded, items under 60s rejected as prerolls) is always on. These settings add a daily soft-cap and an audit-log flag for users hitting unusual rates.
                         </p>
                         <div class="inputContainer">
                             <label class="emby-checkbox-label">
                                 <input type="checkbox" id="EnableDailyCreditCap" is="emby-checkbox" />
-                                <span>Enable daily credit cap</span>
+                                <span data-ab-config-text="config.daily_cap">Enable daily credit cap</span>
                             </label>
                         </div>
                         <div class="inputContainer">
-                            <label class="inputLabel" for="DailyCreditCap">Daily cap (items per user per UTC day)</label>
+                            <label class="inputLabel" for="DailyCreditCap" data-ab-config-text="config.daily_cap_label">Daily cap (items per user per UTC day)</label>
                             <input type="number" id="DailyCreditCap" is="emby-input" min="1" max="10000" />
-                            <div class="fieldDescription">Real users never hit this. Default 200.</div>
+                            <div class="fieldDescription" data-ab-config-text="config.daily_cap_desc">Real users never hit this. Default 200.</div>
                         </div>
                         <div class="inputContainer">
                             <label class="emby-checkbox-label">
                                 <input type="checkbox" id="EnableSuspiciousActivityFlag" is="emby-checkbox" />
-                                <span>Enable suspicious-rate audit flag</span>
+                                <span data-ab-config-text="config.suspicious_flag">Enable suspicious-rate audit flag</span>
                             </label>
                         </div>
                         <div class="inputContainer">
-                            <label class="inputLabel" for="SuspiciousRatePerHour">Flag threshold (credits per rolling hour)</label>
+                            <label class="inputLabel" for="SuspiciousRatePerHour" data-ab-config-text="config.flag_threshold">Flag threshold (credits per rolling hour)</label>
                             <input type="number" id="SuspiciousRatePerHour" is="emby-input" min="1" max="1000" />
-                            <div class="fieldDescription">Doesn't block; just records "suspicious_rate" in the audit log. Throttled to once per user per hour.</div>
+                            <div class="fieldDescription" data-ab-config-text="config.flag_desc">Doesn't block; just records "suspicious_rate" in the audit log. Throttled to once per user per hour.</div>
                         </div>
 
                         <hr style="border:none; border-top:1px solid rgba(255,255,255,.08); margin:1em 0;" />
-                        <p class="fieldDescription"><strong>Test injection</strong> — drive N fake credited playbacks through the real path to verify cap+flag actually fire. Use on a throwaway test user.</p>
+                        <p class="fieldDescription"><strong data-ab-config-text="config.test_injection">Test injection</strong> <span data-ab-config-text="config.test_injection_desc">— drive N fake credited playbacks through the real path to verify cap+flag actually fire. Use on a throwaway test user.</span></p>
                         <div class="inputContainer">
-                            <label class="inputLabel" for="AchievementBadgesTestUserSelect">Target user</label>
+                            <label class="inputLabel" for="AchievementBadgesTestUserSelect" data-ab-config-text="config.target_user">Target user</label>
                             <select id="AchievementBadgesTestUserSelect" style="width:100%;max-width:360px;padding:.6em;background:#05070a;color:#f8fafc;border:1px solid rgba(255,255,255,.25);border-radius:4px;color-scheme:dark;">
-                                <option value="">Loading users...</option>
+                                <option value="" data-ab-config-text="config.loading_users">Loading users...</option>
                             </select>
                         </div>
                         <div class="inputContainer">
-                            <label class="inputLabel" for="AchievementBadgesTestCount">Number of events</label>
+                            <label class="inputLabel" for="AchievementBadgesTestCount" data-ab-config-text="config.event_count">Number of events</label>
                             <input type="number" id="AchievementBadgesTestCount" is="emby-input" min="1" max="500" value="50" />
                         </div>
                         <div class="inputContainer">
                             <label class="emby-checkbox-label">
                                 <input type="checkbox" id="AchievementBadgesTestIsMovie" is="emby-checkbox" />
-                                <span>Credit as movies (default: episodes)</span>
+                                <span data-ab-config-text="config.test_movies">Credit as movies (default: episodes)</span>
                             </label>
                         </div>
                         <div class="inputContainer">
                             <button is="emby-button" type="button" class="raised emby-button"
                                     onclick="AchievementBadgesConfig.runIntegrityTest()">
-                                <span>Run injection</span>
+                                <span data-ab-config-text="config.run_injection">Run injection</span>
                             </button>
                             <div id="AchievementBadgesTestStatus" class="fieldDescription"></div>
                         </div>
 
                         <hr style="border:none; border-top:1px solid rgba(255,255,255,.08); margin:1em 0;" />
-                        <p class="fieldDescription"><strong>Manual badge revoke</strong> — un-award a specific badge from a specific user. Audit-logged.</p>
+                        <p class="fieldDescription"><strong data-ab-config-text="config.revoke_title">Manual badge revoke</strong> <span data-ab-config-text="config.revoke_desc">— un-award a specific badge from a specific user. Audit-logged.</span></p>
                         <div class="inputContainer">
-                            <label class="inputLabel" for="AchievementBadgesRevokeUserSelect">User</label>
+                            <label class="inputLabel" for="AchievementBadgesRevokeUserSelect" data-ab-config-text="config.user">User</label>
                             <select id="AchievementBadgesRevokeUserSelect" style="width:100%;max-width:360px;padding:.6em;background:#05070a;color:#f8fafc;border:1px solid rgba(255,255,255,.25);border-radius:4px;color-scheme:dark;">
-                                <option value="">Loading users...</option>
+                                <option value="" data-ab-config-text="config.loading_users">Loading users...</option>
                             </select>
                         </div>
                         <div class="inputContainer">
-                            <label class="inputLabel" for="AchievementBadgesRevokeBadgeId">Badge id to revoke</label>
+                            <label class="inputLabel" for="AchievementBadgesRevokeBadgeId" data-ab-config-text="config.badge_id">Badge id to revoke</label>
                             <input type="text" id="AchievementBadgesRevokeBadgeId" is="emby-input" placeholder="e.g. film-buff" />
-                            <div class="fieldDescription">Badge ids show in the user's profile JSON or the badge catalog.</div>
+                            <div class="fieldDescription" data-ab-config-text="config.badge_id_desc">Badge ids show in the user's profile JSON or the badge catalog.</div>
                         </div>
                         <div class="inputContainer">
                             <button is="emby-button" type="button" class="raised emby-button"
                                     style="background:rgba(244,63,94,0.2);border:1px solid #f43f5e;color:#f43f5e;"
                                     onclick="AchievementBadgesConfig.revokeBadge()">
-                                <span>Revoke badge</span>
+                                <span data-ab-config-text="config.revoke">Revoke badge</span>
                             </button>
                             <div id="AchievementBadgesRevokeStatus" class="fieldDescription"></div>
                         </div>
@@ -201,226 +201,226 @@
                 </details>
 
                 <details>
-                    <summary>Advanced testing</summary>
+                    <summary data-ab-config-text="config.advanced_testing">Advanced testing</summary>
                     <div class="detailSection">
                         <div class="inputContainer">
-                            <label class="inputLabel" for="AchievementBadgesUserSelect">Server user</label>
+                            <label class="inputLabel" for="AchievementBadgesUserSelect" data-ab-config-text="config.server_user">Server user</label>
                             <select id="AchievementBadgesUserSelect" style="width:100%;max-width:360px;padding:.6em;background:#05070a;color:#f8fafc;border:1px solid rgba(255,255,255,.25);border-radius:4px;color-scheme:dark;">
-                                <option value="">Loading users...</option>
+                                <option value="" data-ab-config-text="config.loading_users">Loading users...</option>
                             </select>
-                            <div class="fieldDescription">Pick a server user, then open their achievement profile for testing.</div>
+                            <div class="fieldDescription" data-ab-config-text="config.profile_testing">Pick a server user, then open their achievement profile for testing.</div>
                         </div>
                         <div class="inputContainer" style="display:flex;gap:.75em;flex-wrap:wrap;">
                             <button is="emby-button" type="button" class="raised emby-button"
                                     onclick="AchievementBadgesConfig.loadUsers()">
-                                <span>Refresh users</span>
+                                <span data-ab-config-text="config.refresh_users">Refresh users</span>
                             </button>
                             <button is="emby-button" type="button" class="raised emby-button"
                                     onclick="AchievementBadgesConfig.openSelectedUser()">
-                                <span>Load selected user</span>
+                                <span data-ab-config-text="config.load_user">Load selected user</span>
                             </button>
                         </div>
                     </div>
                 </details>
 
                 <details>
-                    <summary>Webhook</summary>
+                    <summary data-ab-config-text="config.webhook">Webhook</summary>
                     <div class="detailSection">
                         <div class="inputContainer">
                             <label class="emby-checkbox-label">
                                 <input type="checkbox" id="WebhookEnabled" is="emby-checkbox" />
-                                <span>Enable webhook notifications</span>
+                                <span data-ab-config-text="config.webhook_enable">Enable webhook notifications</span>
                             </label>
                         </div>
                         <div class="inputContainer">
-                            <label class="inputLabel" for="WebhookUrl">Webhook URL</label>
+                            <label class="inputLabel" for="WebhookUrl" data-ab-config-text="config.webhook_url">Webhook URL</label>
                             <input type="text" id="WebhookUrl" is="emby-input" />
-                            <div class="fieldDescription">URL to send achievement unlock notifications to.</div>
+                            <div class="fieldDescription" data-ab-config-text="config.webhook_url_desc">URL to send achievement unlock notifications to.</div>
                         </div>
                         <div class="inputContainer">
-                            <label class="inputLabel" for="WebhookMessageTemplate">Webhook message template</label>
+                            <label class="inputLabel" for="WebhookMessageTemplate" data-ab-config-text="config.webhook_message">Webhook message template</label>
                             <input type="text" id="WebhookMessageTemplate" is="emby-input" />
-                            <div class="fieldDescription">Placeholders: {user}, {badge}, {rarity}, {description}</div>
+                            <div class="fieldDescription" data-ab-config-text="config.webhook_placeholders">Placeholders: {user}, {badge}, {rarity}, {description}</div>
                         </div>
                     </div>
                 </details>
 
                 <details>
-                    <summary>Feature Controls</summary>
+                    <summary data-ab-config-text="config.feature_controls">Feature Controls</summary>
                     <div class="detailSection">
                         <div class="inputContainer">
                             <label class="emby-checkbox-label">
                                 <input type="checkbox" id="LeaderboardEnabled" is="emby-checkbox" />
-                                <span>Enable leaderboard</span>
+                                <span data-ab-config-text="config.leaderboard">Enable leaderboard</span>
                             </label>
                         </div>
                         <div class="inputContainer">
                             <label class="emby-checkbox-label">
                                 <input type="checkbox" id="CompareEnabled" is="emby-checkbox" />
-                                <span>Enable compare profiles</span>
+                                <span data-ab-config-text="config.compare">Enable compare profiles</span>
                             </label>
                         </div>
                         <div class="inputContainer">
                             <label class="emby-checkbox-label">
                                 <input type="checkbox" id="ActivityFeedEnabled" is="emby-checkbox" />
-                                <span>Enable activity feed</span>
+                                <span data-ab-config-text="config.activity">Enable activity feed</span>
                             </label>
                         </div>
                         <div class="inputContainer">
                             <label class="emby-checkbox-label">
                                 <input type="checkbox" id="PrestigeEnabled" is="emby-checkbox" />
-                                <span>Enable prestige system</span>
+                                <span data-ab-config-text="config.prestige">Enable prestige system</span>
                             </label>
                         </div>
                         <div class="inputContainer">
                             <label class="emby-checkbox-label">
                                 <input type="checkbox" id="QuestsEnabled" is="emby-checkbox" />
-                                <span>Enable quests</span>
+                                <span data-ab-config-text="config.quests">Enable quests</span>
                             </label>
                         </div>
                         <div class="inputContainer">
                             <label class="emby-checkbox-label">
                                 <input type="checkbox" id="ForcePrivacyMode" is="emby-checkbox" />
-                                <span>Force privacy mode</span>
+                                <span data-ab-config-text="config.privacy">Force privacy mode</span>
                             </label>
-                            <div class="fieldDescription">Override all users to hidden from all social features.</div>
+                            <div class="fieldDescription" data-ab-config-text="config.privacy_desc">Override all users to hidden from all social features.</div>
                         </div>
                         <div class="inputContainer">
-                            <label class="inputLabel" for="MaxEquippedBadges">Maximum equipped badges</label>
+                            <label class="inputLabel" for="MaxEquippedBadges" data-ab-config-text="config.max_equipped">Maximum equipped badges</label>
                             <input type="number" id="MaxEquippedBadges" is="emby-input" min="1" max="10" />
-                            <div class="fieldDescription">Number of badges a user can equip in their showcase (1-10).</div>
+                            <div class="fieldDescription" data-ab-config-text="config.max_equipped_desc">Number of badges a user can equip in their showcase (1-10).</div>
                         </div>
                         <div class="inputContainer">
                             <label class="emby-checkbox-label">
                                 <input type="checkbox" id="RestrictBadgeVisibility" is="emby-checkbox" />
-                                <span>Restrict badge visibility</span>
+                                <span data-ab-config-text="config.restrict_visibility">Restrict badge visibility</span>
                             </label>
-                            <div class="fieldDescription">Users can only see their own badges.</div>
+                            <div class="fieldDescription" data-ab-config-text="config.restrict_visibility_desc">Users can only see their own badges.</div>
                         </div>
                         <div class="inputContainer">
-                            <label class="inputLabel" for="DisabledBadgeCategories">Disabled badge categories</label>
+                            <label class="inputLabel" for="DisabledBadgeCategories" data-ab-config-text="config.disabled_categories">Disabled badge categories</label>
                             <input type="text" id="DisabledBadgeCategories" is="emby-input" />
-                            <div class="fieldDescription">Comma-separated list of badge categories to disable, e.g. Late Night, Early Morning</div>
+                            <div class="fieldDescription" data-ab-config-text="config.disabled_categories_desc">Comma-separated list of badge categories to disable, e.g. Late Night, Early Morning</div>
                         </div>
                         <div class="inputContainer">
-                            <label class="inputLabel" for="WelcomeMessage">Welcome message</label>
+                            <label class="inputLabel" for="WelcomeMessage" data-ab-config-text="config.welcome_message">Welcome message</label>
                             <input type="text" id="WelcomeMessage" is="emby-input" />
-                            <div class="fieldDescription">Custom text shown on the achievements page.</div>
+                            <div class="fieldDescription" data-ab-config-text="config.welcome_message_desc">Custom text shown on the achievements page.</div>
                         </div>
                     </div>
                 </details>
 
                 <!-- [v2.1.0 "Open Library" M4] Custom badges admin UI ─────── -->
                 <details>
-                    <summary>Custom Badges (v2.1.0)</summary>
+                    <summary data-ab-config-text="config.custom_badges">Custom Badges (v2.1.0)</summary>
                     <div class="detailSection">
                         <p style="color:rgba(255,255,255,.6);font-size:.9em;margin:0 0 .8em;">
-                            Admin-defined badges with simple criteria (single metric + threshold) via the form below.
-                            For compound <strong>AND/OR</strong> criteria, icon hosting, and import/export, see the
-                            <a href="https://github.com/ZL154/AchievementBadges_for_Jellyfin#custom-badges" target="_blank" rel="noopener" style="color:#ffd54a;">Custom Badges guide in the README</a>
-                            — it has a copy-paste JSON template for the <code>POST /Plugins/AchievementBadges/custom-badges</code> API.
+                            <span data-ab-config-text="config.custom_badges_intro">Admin-defined badges with simple criteria (single metric + threshold) via the form below.
+                            For compound</span> <strong data-ab-config-text="config.logic">AND/OR</strong> <span data-ab-config-text="config.custom_badges_guide_intro">criteria, icon hosting, and import/export, see the</span>
+                            <a href="https://github.com/ZL154/AchievementBadges_for_Jellyfin#custom-badges" target="_blank" rel="noopener" style="color:#ffd54a;" data-ab-config-text="config.custom_badges_guide">Custom Badges guide in the README</a>
+                            <span data-ab-config-text="config.custom_badges_api_intro">— it has a copy-paste JSON template for the</span> <code>POST /Plugins/AchievementBadges/custom-badges</code> <span data-ab-config-text="config.custom_badges_api_suffix">API.</span>
                         </p>
                         <div id="CustomBadgesList" style="margin-bottom:1em;color:rgba(255,255,255,.7);font-size:.9em;">
                             Loading...
                         </div>
                         <button is="emby-button" type="button" class="raised emby-button"
                                 onclick="AchievementBadgesConfig.loadCustomBadges()" style="margin-bottom:1em;">
-                            <span>Refresh</span>
+                            <span data-ab-config-text="config.refresh">Refresh</span>
                         </button>
                         <hr style="border:none; border-top:1px solid rgba(255,255,255,.08); margin:1em 0;" />
-                        <h4 style="margin:.6em 0;">Create new badge</h4>
+                        <h4 style="margin:.6em 0;" data-ab-config-text="config.new_badge">Create new badge</h4>
                         <div class="inputContainer">
-                            <label class="inputLabel" for="NewBadgeName">Name</label>
-                            <input type="text" id="NewBadgeName" is="emby-input" placeholder="My Custom Badge" />
+                            <label class="inputLabel" for="NewBadgeName" data-ab-config-text="config.name">Name</label>
+                            <input type="text" id="NewBadgeName" is="emby-input" placeholder="My Custom Badge" data-ab-config-placeholder="config.placeholder_badge" />
                         </div>
                         <div class="inputContainer">
-                            <label class="inputLabel" for="NewBadgeDescription">Description</label>
-                            <input type="text" id="NewBadgeDescription" is="emby-input" placeholder="Reach the goal." />
+                            <label class="inputLabel" for="NewBadgeDescription" data-ab-config-text="config.description">Description</label>
+                            <input type="text" id="NewBadgeDescription" is="emby-input" placeholder="Reach the goal." data-ab-config-placeholder="config.placeholder_description" />
                         </div>
                         <div class="inputContainer">
-                            <label class="inputLabel" for="NewBadgeRarity">Rarity</label>
+                            <label class="inputLabel" for="NewBadgeRarity" data-ab-config-text="config.rarity">Rarity</label>
                             <select id="NewBadgeRarity" is="emby-select">
-                                <option value="Common">Common</option>
-                                <option value="Uncommon">Uncommon</option>
-                                <option value="Rare">Rare</option>
-                                <option value="Epic">Epic</option>
-                                <option value="Legendary">Legendary</option>
-                                <option value="Mythic">Mythic</option>
+                                <option value="Common" data-ab-config-text="config.common">Common</option>
+                                <option value="Uncommon" data-ab-config-text="config.uncommon">Uncommon</option>
+                                <option value="Rare" data-ab-config-text="config.rare">Rare</option>
+                                <option value="Epic" data-ab-config-text="config.epic">Epic</option>
+                                <option value="Legendary" data-ab-config-text="config.legendary">Legendary</option>
+                                <option value="Mythic" data-ab-config-text="config.mythic">Mythic</option>
                             </select>
                         </div>
                         <div class="inputContainer">
-                            <label class="inputLabel" for="NewBadgeMedia">Media type</label>
+                            <label class="inputLabel" for="NewBadgeMedia" data-ab-config-text="config.media_type">Media type</label>
                             <select id="NewBadgeMedia" is="emby-select">
-                                <option value="Film">Film</option>
-                                <option value="TV">TV</option>
-                                <option value="Music">Music</option>
-                                <option value="Book">Book</option>
-                                <option value="Game">Game (JellyEmu)</option>
-                                <option value="Anime">Anime</option>
-                                <option value="Multi" selected>Multi</option>
+                                <option value="Film" data-ab-config-text="config.film">Film</option>
+                                <option value="TV" data-ab-config-text="config.tv">TV</option>
+                                <option value="Music" data-ab-config-text="config.music">Music</option>
+                                <option value="Book" data-ab-config-text="config.book">Book</option>
+                                <option value="Game" data-ab-config-text="config.game">Game (JellyEmu)</option>
+                                <option value="Anime" data-ab-config-text="config.anime">Anime</option>
+                                <option value="Multi" selected data-ab-config-text="config.multi">Multi</option>
                             </select>
                         </div>
                         <div class="inputContainer">
-                            <label class="inputLabel" for="NewBadgeMetric">Metric</label>
+                            <label class="inputLabel" for="NewBadgeMetric" data-ab-config-text="config.metric">Metric</label>
                             <select id="NewBadgeMetric" is="emby-select">
-                                <option value="TotalItemsWatched">Total items watched</option>
-                                <option value="MoviesWatched">Movies watched</option>
-                                <option value="SeriesCompleted">Series completed</option>
-                                <option value="MusicPlaysTotal">Music plays (total)</option>
-                                <option value="MusicListeningHours">Music listening hours</option>
-                                <option value="UniqueMusicAlbums">Unique music albums</option>
-                                <option value="UniqueMusicArtists">Unique music artists</option>
-                                <option value="UniqueMusicGenres">Unique music genres</option>
-                                <option value="UniqueMusicDecades">Unique music decades</option>
-                                <option value="MusicGenrePlays" data-param="genre">Music plays of a genre&hellip;</option>
-                                <option value="MusicGenreListeningHours" data-param="genre">Music hours of a genre&hellip;</option>
-                                <option value="BooksCompleted">Books completed</option>
-                                <option value="AudiobookListeningHours">Audiobook listening hours</option>
-                                <option value="UniqueBookSeriesCompleted">Unique book series completed</option>
-                                <option value="AnimeItemsWatched">Anime items watched</option>
-                                <option value="DaysWatched">Days watched</option>
-                                <option value="CurrentWatchStreak">Current watch streak</option>
-                                <option value="BestWatchStreak">Best watch streak</option>
-                                <option value="UniqueGenresWatched">Unique genres watched</option>
-                                <option value="GenreItemsWatched" data-param="genre">Items watched of a genre&hellip;</option>
-                                <option value="UniqueLanguagesWatched">Unique languages watched</option>
-                                <option value="UniqueCountriesWatched">Unique countries watched</option>
-                                <option value="ContainerCompletionPercent" data-param="target" data-target-kinds="Series,Season,BoxSet,Playlist,MusicAlbum">Completion of one series, season or collection&hellip;</option>
-                                <option value="ItemPlayCount" data-param="target" data-target-kinds="Movie,Episode,Audio,Book">Plays of one specific item&hellip;</option>
-                                <option value="GamePlays">Game sessions played (JellyEmu)</option>
-                                <option value="GamePlayHours">Game hours played (JellyEmu)</option>
-                                <option value="UniqueGamesPlayed">Different games played (JellyEmu)</option>
-                                <option value="UniqueGamePlatforms">Different game platforms played (JellyEmu)</option>
-                                <option value="GamePlatformGames" data-param="platform">Different games on a platform&hellip;</option>
-                                <option value="GameStudioGames" data-param="studio">Different games from a developer or publisher&hellip;</option>
-                                <option value="GameHours" data-param="target" data-target-kinds="Book" data-target-tags="JellyEmu">Hours in one specific game&hellip;</option>
+                                <option value="TotalItemsWatched" data-ab-config-text="config.metric_items">Total items watched</option>
+                                <option value="MoviesWatched" data-ab-config-text="config.metric_movies">Movies watched</option>
+                                <option value="SeriesCompleted" data-ab-config-text="config.metric_series">Series completed</option>
+                                <option value="MusicPlaysTotal" data-ab-config-text="config.metric_music">Music plays (total)</option>
+                                <option value="MusicListeningHours" data-ab-config-text="config.metric_music_hours">Music listening hours</option>
+                                <option value="UniqueMusicAlbums" data-ab-config-text="config.metric_albums">Unique music albums</option>
+                                <option value="UniqueMusicArtists" data-ab-config-text="config.metric_artists">Unique music artists</option>
+                                <option value="UniqueMusicGenres" data-ab-config-text="config.metric_music_genres">Unique music genres</option>
+                                <option value="UniqueMusicDecades" data-ab-config-text="config.metric_music_decades">Unique music decades</option>
+                                <option value="MusicGenrePlays" data-param="genre" data-ab-config-text="config.metric_plays_genre">Music plays of a genre&hellip;</option>
+                                <option value="MusicGenreListeningHours" data-param="genre" data-ab-config-text="config.metric_hours_genre">Music hours of a genre&hellip;</option>
+                                <option value="BooksCompleted" data-ab-config-text="config.metric_books">Books completed</option>
+                                <option value="AudiobookListeningHours" data-ab-config-text="config.metric_audiobooks">Audiobook listening hours</option>
+                                <option value="UniqueBookSeriesCompleted" data-ab-config-text="config.metric_book_series">Unique book series completed</option>
+                                <option value="AnimeItemsWatched" data-ab-config-text="config.metric_anime">Anime items watched</option>
+                                <option value="DaysWatched" data-ab-config-text="config.metric_days">Days watched</option>
+                                <option value="CurrentWatchStreak" data-ab-config-text="config.metric_streak">Current watch streak</option>
+                                <option value="BestWatchStreak" data-ab-config-text="config.metric_best_streak">Best watch streak</option>
+                                <option value="UniqueGenresWatched" data-ab-config-text="config.metric_genres">Unique genres watched</option>
+                                <option value="GenreItemsWatched" data-param="genre" data-ab-config-text="config.metric_items_genre">Items watched of a genre&hellip;</option>
+                                <option value="UniqueLanguagesWatched" data-ab-config-text="config.metric_languages">Unique languages watched</option>
+                                <option value="UniqueCountriesWatched" data-ab-config-text="config.metric_countries">Unique countries watched</option>
+                                <option value="ContainerCompletionPercent" data-param="target" data-target-kinds="Series,Season,BoxSet,Playlist,MusicAlbum" data-ab-config-text="config.metric_single_series">Completion of one series, season or collection&hellip;</option>
+                                <option value="ItemPlayCount" data-param="target" data-target-kinds="Movie,Episode,Audio,Book" data-ab-config-text="config.metric_single_item">Plays of one specific item&hellip;</option>
+                                <option value="GamePlays" data-ab-config-text="config.metric_game_sessions">Game sessions played (JellyEmu)</option>
+                                <option value="GamePlayHours" data-ab-config-text="config.metric_game_hours">Game hours played (JellyEmu)</option>
+                                <option value="UniqueGamesPlayed" data-ab-config-text="config.metric_games">Different games played (JellyEmu)</option>
+                                <option value="UniqueGamePlatforms" data-ab-config-text="config.metric_platforms">Different game platforms played (JellyEmu)</option>
+                                <option value="GamePlatformGames" data-param="platform" data-ab-config-text="config.metric_platform_games">Different games on a platform&hellip;</option>
+                                <option value="GameStudioGames" data-param="studio" data-ab-config-text="config.metric_studio_games">Different games from a developer or publisher&hellip;</option>
+                                <option value="GameHours" data-param="target" data-target-kinds="Book" data-target-tags="JellyEmu" data-ab-config-text="config.metric_single_game">Hours in one specific game&hellip;</option>
                             </select>
                         </div>
                         <div class="inputContainer" id="NewBadgeParamRow" style="display:none;">
-                            <label class="inputLabel" for="NewBadgeParam">Genre filter</label>
-                            <input type="text" id="NewBadgeParam" is="emby-input" placeholder="e.g. Disco" />
-                            <div class="fieldDescription" style="color:rgba(255,255,255,.5);font-size:.85em;margin-top:.2em;">The genre to filter by (case-insensitive) &mdash; must match how it's tagged in your library.</div>
+                            <label class="inputLabel" for="NewBadgeParam" data-ab-config-text="config.genre_filter">Genre filter</label>
+                            <input type="text" id="NewBadgeParam" is="emby-input" placeholder="e.g. Disco" data-ab-config-placeholder="config.genre_example" />
+                            <div class="fieldDescription" style="color:rgba(255,255,255,.5);font-size:.85em;margin-top:.2em;" data-ab-config-text="config.genre_desc">The genre to filter by (case-insensitive) &mdash; must match how it's tagged in your library.</div>
                             <div id="NewBadgeTargetPicker" style="display:none;">
-                                <label class="inputLabel" for="NewBadgeTargetSearch">Search the library</label>
-                                <input type="text" id="NewBadgeTargetSearch" is="emby-input" placeholder="e.g. One Piece" />
-                                <label class="inputLabel" for="NewBadgeTargetResults" style="margin-top:.4em;">Target</label>
+                                <label class="inputLabel" for="NewBadgeTargetSearch" data-ab-config-text="config.library_search">Search the library</label>
+                                <input type="text" id="NewBadgeTargetSearch" is="emby-input" placeholder="e.g. One Piece" data-ab-config-placeholder="config.library_search_example" />
+                                <label class="inputLabel" for="NewBadgeTargetResults" style="margin-top:.4em;" data-ab-config-text="config.target">Target</label>
                                 <select id="NewBadgeTargetResults" is="emby-select">
-                                    <option value="">Type to search&hellip;</option>
+                                    <option value="" data-ab-config-text="config.type_search">Type to search&hellip;</option>
                                 </select>
-                                <div class="fieldDescription" style="color:rgba(255,255,255,.5);font-size:.85em;margin-top:.2em;">Collections and playlists cover arbitrary groupings, for example one story arc.</div>
+                                <div class="fieldDescription" style="color:rgba(255,255,255,.5);font-size:.85em;margin-top:.2em;" data-ab-config-text="config.collections_desc">Collections and playlists cover arbitrary groupings, for example one story arc.</div>
                             </div>
                         </div>
                         <div class="inputContainer">
-                            <label class="inputLabel" for="NewBadgeThreshold">Threshold</label>
+                            <label class="inputLabel" for="NewBadgeThreshold" data-ab-config-text="config.threshold">Threshold</label>
                             <input type="number" id="NewBadgeThreshold" is="emby-input" min="1" value="10" />
                         </div>
                         <div class="inputContainer">
-                            <label class="inputLabel" for="NewBadgeIconUrl">Icon URL (optional)</label>
-                            <input type="text" id="NewBadgeIconUrl" is="emby-input" placeholder="https://... or leave blank for default" />
+                            <label class="inputLabel" for="NewBadgeIconUrl" data-ab-config-text="config.icon_url">Icon URL (optional)</label>
+                            <input type="text" id="NewBadgeIconUrl" is="emby-input" placeholder="https://... or leave blank for default" data-ab-config-placeholder="config.icon_placeholder" />
                         </div>
                         <button is="emby-button" type="button" class="raised emby-button"
                                 onclick="AchievementBadgesConfig.createCustomBadge()">
-                            <span>Create badge</span>
+                            <span data-ab-config-text="config.create_badge">Create badge</span>
                         </button>
                         <div id="CustomBadgesStatus" style="margin-top:.6em;color:rgba(255,255,255,.7);font-size:.9em;"></div>
                     </div>
@@ -428,21 +428,21 @@
 
                 <!-- [v2.1.0 "Open Library" M6] Time-windowed audit + cleanup ── -->
                 <details>
-                    <summary>Audit + clean up wrongly-awarded daily badges (v2.1.0)</summary>
+                    <summary data-ab-config-text="config.audit">Audit + clean up wrongly-awarded daily badges (v2.1.0)</summary>
                     <div class="detailSection">
-                        <p style="color:rgba(255,255,255,.6);font-size:.9em;margin:0 0 .8em;">
+                        <p style="color:rgba(255,255,255,.6);font-size:.9em;margin:0 0 .8em;" data-ab-config-text="config.audit_desc">
                             Scans every user profile for daily / weekly / monthly badges that were incorrectly awarded by the pre-v2.1.0 backfill (issue #27). Review the report before clicking "Clean up".
                         </p>
                         <button is="emby-button" type="button" class="raised emby-button"
                                 onclick="AchievementBadgesConfig.runAudit()">
-                            <span>Run audit</span>
+                            <span data-ab-config-text="config.run_audit">Run audit</span>
                         </button>
                         <div id="AuditReportSummary" style="margin-top:.8em;color:rgba(255,255,255,.7);font-size:.9em;"></div>
                         <div id="AuditReportTable" style="margin-top:.8em;max-height:360px;overflow:auto;border:1px solid rgba(255,255,255,.08);padding:.5em;display:none;"></div>
                         <button is="emby-button" type="button" class="raised emby-button" id="CleanupBtn"
                                 onclick="AchievementBadgesConfig.runCleanup()"
                                 style="margin-top:.8em;display:none;background:#d32f2f;">
-                            <span>Clean up all suspicious unlocks</span>
+                            <span data-ab-config-text="config.cleanup">Clean up all suspicious unlocks</span>
                         </button>
                         <div id="CleanupStatus" style="margin-top:.6em;color:rgba(255,255,255,.7);font-size:.9em;"></div>
                     </div>
@@ -451,15 +451,15 @@
                 <div>
                     <button is="emby-button" type="button" class="raised button-submit block emby-button"
                             onclick="AchievementBadgesConfig.save()">
-                        <span>Save</span>
+                        <span data-ab-config-text="config.save">Save</span>
                     </button>
                 </div>
 
                 <div style="margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);">
                     <p style="color:rgba(255,255,255,.55);font-size:.85em;line-height:1.6;margin:0;">
-                        ❤ Achievement Badges is built and maintained in my spare time. If you find it useful, consider supporting development:
-                        &nbsp;
-                        <a href="https://github.com/sponsors/ZL154" target="_blank" rel="noopener" style="color:#ffd54a;text-decoration:none;margin-right:12px;">
+                        <span data-ab-config-text="config.support">❤ Achievement Badges is built and maintained in my spare time. If you find it useful, consider supporting development:
+                        &nbsp;</span>
+                        <a href="https://github.com/sponsors/ZL154" target="_blank" rel="noopener" style="color:#ffd54a;text-decoration:none;margin-right:12px;" data-ab-config-text="config.sponsor">
                             💖 Sponsor on GitHub
                         </a>
                         <a href="https://ko-fi.com/zl154" target="_blank" rel="noopener" style="color:#ffd54a;text-decoration:none;">
@@ -566,7 +566,7 @@
                     var results = document.getElementById('NewBadgeTargetResults');
                     if (!results) return Promise.resolve([]);
                     if (!term || term.length < 2) {
-                        results.innerHTML = '<option value="">Type to search&hellip;</option>';
+                        results.innerHTML = '<option value="">' + escapeHtml(configText('config.type_search', configText('config.type_search', 'Type to search…'))) + '</option>';
                         return Promise.resolve([]);
                     }
 
@@ -584,7 +584,7 @@
                     }).then(function (payload) {
                         var items = (payload && payload.Items) || [];
                         if (!items.length) {
-                            results.innerHTML = '<option value="">No match</option>';
+                            results.innerHTML = '<option value="">' + escapeHtml(configText('config.no_match', configText('config.no_match', 'No match'))) + '</option>';
                             return [];
                         }
                         results.innerHTML = items.map(function (item) {
@@ -592,12 +592,12 @@
                             var label = item.Name
                                 + (item.ProductionYear ? ' (' + item.ProductionYear + ')' : '')
                                 + ' [' + item.Type + ']';
-                            return '<option value="' + escapeAttr(id + '|' + item.Name) + '">'
+                            return'<option value="' + escapeAttr(id + '|' + item.Name) + '">'
                                 + escapeHtml(label) + '</option>';
                         }).join('');
                         return items;
                     }).catch(function () {
-                        results.innerHTML = '<option value="">Search failed</option>';
+                        results.innerHTML = '<option value="">' + escapeHtml(configText('config.search_failed', configText('config.search_failed', 'Search failed'))) + '</option>';
                         return [];
                     });
                 },
@@ -606,7 +606,7 @@
                     var select = document.getElementById('AchievementBadgesUserSelect');
                     if (!select) return Promise.resolve([]);
                     select.disabled = true;
-                    select.innerHTML = '<option value="">Loading users...</option>';
+                    select.innerHTML = '<option value="">' + escapeHtml(configText('config.loading_users', configText('config.loading_users', 'Loading users...'))) + '</option>';
 
                     return fetch(this.getApiUrl('Users'), {
                         headers: this.getAuthHeaders(),
@@ -623,7 +623,7 @@
                         select.innerHTML = '';
                         var placeholder = document.createElement('option');
                         placeholder.value = '';
-                        placeholder.textContent = users.length ? 'Pick a user...' : 'No users found';
+                        placeholder.textContent = users.length ? configText('config.pick_user', 'Pick a user...') : configText('config.no_users', 'No users found');
                         select.appendChild(placeholder);
 
                         users.forEach(function (user) {
@@ -637,7 +637,7 @@
                         select.disabled = users.length === 0;
                         return users;
                     }).catch(function () {
-                        select.innerHTML = '<option value="">Could not load users</option>';
+                        select.innerHTML = '<option value="">' + escapeHtml(configText('config.load_users_failed', configText('config.load_users_failed', 'Could not load users'))) + '</option>';
                         select.disabled = true;
                         return [];
                     });
@@ -647,7 +647,7 @@
                     var select = document.getElementById('AchievementBadgesUserSelect');
                     var userId = select && select.value ? select.value : '';
                     if (!userId) {
-                        alert('Pick a user first.');
+                        alert(configText('config.pick_user_first', 'Pick a user first.'));
                         return;
                     }
                     window.location.href = this.getWebRoot() + 'index.html#/configurationpage?name=achievementbadges&userId=' + encodeURIComponent(userId);
@@ -703,7 +703,7 @@
                     var select = document.getElementById(selectId);
                     if (!select) return Promise.resolve([]);
                     select.disabled = true;
-                    select.innerHTML = '<option value="">Loading users...</option>';
+                    select.innerHTML = '<option value="">' + escapeHtml(configText('config.loading_users', configText('config.loading_users', 'Loading users...'))) + '</option>';
                     return fetch(this.getApiUrl('Users'), {
                         headers: this.getAuthHeaders(),
                         credentials: 'include'
@@ -718,7 +718,7 @@
                         select.innerHTML = '';
                         var placeholder = document.createElement('option');
                         placeholder.value = '';
-                        placeholder.textContent = users.length ? 'Pick a user...' : 'No users found';
+                        placeholder.textContent = users.length ? configText('config.pick_user', 'Pick a user...') : configText('config.no_users', 'No users found');
                         select.appendChild(placeholder);
                         users.forEach(function (user) {
                             if (!user || !user.Id) return;
@@ -730,7 +730,7 @@
                         select.disabled = users.length === 0;
                         return users;
                     }).catch(function () {
-                        select.innerHTML = '<option value="">Could not load users</option>';
+                        select.innerHTML = '<option value="">' + escapeHtml(configText('config.load_users_failed', configText('config.load_users_failed', 'Could not load users'))) + '</option>';
                         select.disabled = true;
                         return [];
                     });
@@ -784,7 +784,7 @@
                     var field = document.getElementById('CustomTabsMarker');
                     var status = document.getElementById('CustomTabsCopyStatus');
                     if (!field) return;
-                    var done = function () { if (status) status.textContent = 'Copied.'; };
+                    var done = function () { if (status) status.textContent = configText('config.copied', 'Copied.'); };
                     if (navigator.clipboard && window.isSecureContext) {
                         navigator.clipboard.writeText(field.value).then(done).catch(function () {
                             field.select();
@@ -805,10 +805,10 @@
                     var isMovieEl = document.getElementById('AchievementBadgesTestIsMovie');
                     var statusEl = document.getElementById('AchievementBadgesTestStatus');
                     var uid = sel && sel.value;
-                    if (!uid) { statusEl.textContent = 'Pick a target user first.'; return; }
+                    if (!uid) { statusEl.textContent = configText('config.pick_target_user', 'Pick a target user first.'); return; }
                     var count = Math.max(1, Math.min(500, parseInt(countEl.value, 10) || 50));
                     var isMovie = !!isMovieEl.checked;
-                    statusEl.textContent = 'Injecting…';
+                    statusEl.textContent = configText('config.injecting', 'Injecting…');
                     fetch(this.getApiUrl('Plugins/AchievementBadges/admin/users/' + encodeURIComponent(uid) + '/test/inject-playbacks?count=' + count + '&isMovie=' + (isMovie ? 'true' : 'false')), {
                         method: 'POST',
                         headers: this.getAuthHeaders(),
@@ -817,9 +817,9 @@
                         if (!r.ok) throw new Error('HTTP ' + r.status);
                         return r.json();
                     }).then(function (j) {
-                        statusEl.textContent = 'Done. Requested ' + (j.Requested || 0) + ', credited ' + (j.Credited || 0) + ', blocked ' + (j.Blocked || 0) + (j.LastBlockMessage ? ' — last block: ' + j.LastBlockMessage : '');
+                        statusEl.textContent = formatConfigText(configText('config.inject_result', 'Done. Requested {requested}, credited {credited}, blocked {blocked}.'), { requested: j.Requested || 0, credited: j.Credited || 0, blocked: j.Blocked || 0 });
                     }).catch(function (e) {
-                        statusEl.textContent = 'Failed: ' + (e.message || e);
+                        statusEl.textContent = configText('config.failed', 'Failed: ') + (e.message || e);
                     });
                 },
 
@@ -830,20 +830,20 @@
                     var statusEl = document.getElementById('AchievementBadgesRevokeStatus');
                     var uid = sel && sel.value;
                     var bid = (idEl.value || '').trim();
-                    if (!uid || !bid) { statusEl.textContent = 'Pick a user and enter a badge id.'; return; }
-                    if (!confirm('Revoke this badge? The user will lose the unlock.')) return;
+                    if (!uid || !bid) { statusEl.textContent = configText('config.pick_user_badge', 'Pick a user and enter a badge id.'); return; }
+                    if (!confirm(configText('config.revoke_confirm', 'Revoke this badge? The user will lose the unlock.'))) return;
                     fetch(this.getApiUrl('Plugins/AchievementBadges/admin/users/' + encodeURIComponent(uid) + '/badges/' + encodeURIComponent(bid)), {
                         method: 'DELETE',
                         headers: this.getAuthHeaders(),
                         credentials: 'include'
                     }).then(function (r) {
-                        if (r.status === 404) { statusEl.textContent = 'Badge not found for that user.'; return; }
+                        if (r.status === 404) { statusEl.textContent = configText('config.badge_not_found', 'Badge not found for that user.'); return; }
                         if (!r.ok) throw new Error('HTTP ' + r.status);
                         return r.json();
                     }).then(function (j) {
-                        if (j) statusEl.textContent = 'Revoked' + (j.Title ? ' (' + j.Title + ')' : '') + '.';
+                        if (j) statusEl.textContent = configText('config.revoked', 'Revoked') + (j.Title ? ' (' + j.Title + ')' : '') + '.';
                     }).catch(function (e) {
-                        statusEl.textContent = 'Failed: ' + (e.message || e);
+                        statusEl.textContent = configText('config.failed', 'Failed: ') + (e.message || e);
                     });
                 },
 
@@ -853,7 +853,7 @@
                         return;
                     }
 
-                    alert('Toast system is not loaded yet. Refresh the page and try again.');
+                    alert(configText('config.toast_not_loaded', 'Toast system is not loaded yet. Refresh the page and try again.'));
                 },
 
                 testUnlockBatch: function () {
@@ -862,14 +862,14 @@
                         return;
                     }
 
-                    alert('Toast system is not loaded yet. Refresh the page and try again.');
+                    alert(configText('config.toast_not_loaded', 'Toast system is not loaded yet. Refresh the page and try again.'));
                 },
 
                 // ───────── [v2.1.0 M4] Custom badges admin handlers ──────────
                 loadCustomBadges: function () {
                     var list = document.getElementById('CustomBadgesList');
                     if (!list) return;
-                    list.textContent = 'Loading...';
+                    list.textContent = configText('config.loading', 'Loading...');
                     fetch(this.getApiUrl('Plugins/AchievementBadges/custom-badges'), {
                         headers: this.getAuthHeaders(),
                         credentials: 'include'
@@ -878,12 +878,12 @@
                         return r.json();
                     }).then(function (badges) {
                         if (!badges || badges.length === 0) {
-                            list.innerHTML = '<em>No custom badges yet. Create one below.</em>';
+                            list.innerHTML = '<em>' + escapeHtml(configText('config.no_custom_badges', configText('config.no_custom_badges', 'No custom badges yet. Create one below.'))) + '</em>';
                             return;
                         }
                         var html = '<table style="width:100%;border-collapse:collapse;font-size:.9em;">';
                         html += '<thead><tr style="border-bottom:1px solid rgba(255,255,255,.15);">';
-                        html += '<th style="text-align:left;padding:.4em;">Name</th><th style="text-align:left;padding:.4em;">Rarity</th><th style="text-align:left;padding:.4em;">Media</th><th style="text-align:left;padding:.4em;">Enabled</th><th style="text-align:left;padding:.4em;">Action</th>';
+                        html += '<th style="text-align:left;padding:.4em;">' + escapeHtml(configText('config.name', 'Name')) + '</th><th style="text-align:left;padding:.4em;">' + escapeHtml(configText('config.rarity', 'Rarity')) + '</th><th style="text-align:left;padding:.4em;">' + escapeHtml(configText('config.media', 'Media')) + '</th><th style="text-align:left;padding:.4em;">' + escapeHtml(configText('config.enabled', 'Enabled')) + '</th><th style="text-align:left;padding:.4em;">' + escapeHtml(configText('config.action', 'Action')) + '</th>';
                         html += '</tr></thead><tbody>';
                         badges.forEach(function (b) {
                             html += '<tr style="border-bottom:1px solid rgba(255,255,255,.06);">';
@@ -891,13 +891,13 @@
                             html += '<td style="padding:.4em;">' + escapeHtml(b.Rarity || '') + '</td>';
                             html += '<td style="padding:.4em;">' + escapeHtml(b.Media || '') + '</td>';
                             html += '<td style="padding:.4em;">' + (b.Enabled ? '✓' : '✗') + '</td>';
-                            html += '<td style="padding:.4em;"><button is="emby-button" type="button" class="emby-button" onclick="AchievementBadgesConfig.deleteCustomBadge(\'' + escapeAttr(b.Id) + '\')" style="background:#d32f2f;padding:.3em .6em;">Delete</button></td>';
+                            html += '<td style="padding:.4em;"><button is="emby-button" type="button" class="emby-button" onclick="AchievementBadgesConfig.deleteCustomBadge(\'' + escapeAttr(b.Id) + '\')" style="background:#d32f2f;padding:.3em .6em;">' + escapeHtml(configText('config.delete', 'Delete')) + '</button></td>';
                             html += '</tr>';
                         });
                         html += '</tbody></table>';
                         list.innerHTML = html;
                     }).catch(function (e) {
-                        list.textContent = 'Failed to load: ' + (e.message || e);
+                        list.textContent = configText('config.load_failed', 'Failed to load: ') + (e.message || e);
                     });
                 },
 
@@ -925,12 +925,12 @@
                         ? ((document.getElementById('NewBadgeTargetResults') || {}).value || '')
                         : ((document.getElementById('NewBadgeParam').value || '').trim());
 
-                    if (!name) { status.textContent = 'Name required.'; return; }
-                    if (!threshold || threshold < 1) { status.textContent = 'Threshold must be a positive integer.'; return; }
+                    if (!name) { status.textContent = configText('config.name_required', 'Name required.'); return; }
+                    if (!threshold || threshold < 1) { status.textContent = configText('config.positive_threshold', 'Threshold must be a positive integer.'); return; }
                     if (needsParam && !metricParam) {
                         status.textContent = isTarget
-                            ? 'Pick a target from the library first.'
-                            : 'This metric needs a genre filter value (e.g. Disco).';
+                            ? configText('config.pick_library_target', 'Pick a target from the library first.')
+                            : configText('config.genre_needed', 'This metric needs a genre filter value (e.g. Disco).');
                         return;
                     }
 
@@ -948,7 +948,7 @@
                         Criteria: criteria
                     };
 
-                    status.textContent = 'Creating...';
+                    status.textContent = configText('config.creating', 'Creating...');
                     var headers = this.getAuthHeaders();
                     headers['Content-Type'] = 'application/json';
                     fetch(this.getApiUrl('Plugins/AchievementBadges/custom-badges'), {
@@ -960,7 +960,7 @@
                         if (!r.ok) return r.json().then(function (j) { throw new Error(j.error || ('HTTP ' + r.status)); });
                         return r.json();
                     }).then(function (saved) {
-                        status.textContent = 'Created: ' + saved.Name + ' (id ' + saved.Id.substring(0, 8) + '...)';
+                        status.textContent = configText('config.created', 'Created: ') + saved.Name + ' (id ' + saved.Id.substring(0, 8) + '...)';
                         document.getElementById('NewBadgeName').value = '';
                         document.getElementById('NewBadgeDescription').value = '';
                         document.getElementById('NewBadgeIconUrl').value = '';
@@ -971,27 +971,27 @@
                         var targetSearch = document.getElementById('NewBadgeTargetSearch');
                         var targetResults = document.getElementById('NewBadgeTargetResults');
                         if (targetSearch) { targetSearch.value = ''; }
-                        if (targetResults) { targetResults.innerHTML = '<option value="">Type to search&hellip;</option>'; }
+                        if (targetResults) { targetResults.innerHTML = '<option value="">' + escapeHtml(configText('config.type_search', configText('config.type_search', 'Type to search…'))) + '</option>'; }
                         AchievementBadgesConfig.loadCustomBadges();
                     }).catch(function (e) {
-                        status.textContent = 'Failed: ' + (e.message || e);
+                        status.textContent = configText('config.failed', 'Failed: ') + (e.message || e);
                     });
                 },
 
                 deleteCustomBadge: function (id) {
-                    if (!confirm('Delete this custom badge? User profiles will lose any unlock for it.')) return;
+                    if (!confirm(configText('config.delete_confirm', 'Delete this custom badge? User profiles will lose any unlock for it.'))) return;
                     var status = document.getElementById('CustomBadgesStatus');
-                    status.textContent = 'Deleting...';
+                    status.textContent = configText('config.deleting', 'Deleting...');
                     fetch(this.getApiUrl('Plugins/AchievementBadges/custom-badges/' + encodeURIComponent(id)), {
                         method: 'DELETE',
                         headers: this.getAuthHeaders(),
                         credentials: 'include'
                     }).then(function (r) {
                         if (!r.ok && r.status !== 204) throw new Error('HTTP ' + r.status);
-                        status.textContent = 'Deleted.';
+                        status.textContent = configText('config.deleted', 'Deleted.');
                         AchievementBadgesConfig.loadCustomBadges();
                     }).catch(function (e) {
-                        status.textContent = 'Failed: ' + (e.message || e);
+                        status.textContent = configText('config.failed', 'Failed: ') + (e.message || e);
                     });
                 },
 
@@ -1002,7 +1002,7 @@
                     var summary = document.getElementById('AuditReportSummary');
                     var table = document.getElementById('AuditReportTable');
                     var cleanupBtn = document.getElementById('CleanupBtn');
-                    summary.textContent = 'Running audit...';
+                    summary.textContent = configText('config.auditing', 'Running audit...');
                     table.style.display = 'none';
                     cleanupBtn.style.display = 'none';
 
@@ -1015,14 +1015,13 @@
                     }).then(function (report) {
                         AchievementBadgesConfig._lastAuditReport = report;
                         if (!report.SuspiciousCount) {
-                            summary.textContent = '✓ No suspicious unlocks found across any profile.';
+                            summary.textContent = configText('config.audit_empty', '✓ No suspicious unlocks found across any profile.');
                             return;
                         }
-                        summary.textContent = '⚠ Found ' + report.SuspiciousCount + ' suspicious unlock(s) across ' +
-                            new Set(report.Items.map(function (i) { return i.UserId; })).size + ' user(s).';
+                        summary.textContent = formatConfigText(configText('config.audit_result', '⚠ Suspicious unlocks: {count}. Affected users: {users}.'), { count: report.SuspiciousCount, users: new Set(report.Items.map(function (i) { return i.UserId; })).size });
                         var html = '<table style="width:100%;border-collapse:collapse;font-size:.85em;">';
                         html += '<thead><tr style="border-bottom:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.2);">';
-                        html += '<th style="text-align:left;padding:.4em;">Badge</th><th style="text-align:left;padding:.4em;">User</th><th style="text-align:left;padding:.4em;">Earned at</th><th style="text-align:left;padding:.4em;">Source</th>';
+                        html += '<th style="text-align:left;padding:.4em;">' + escapeHtml(configText('config.badge', 'Badge')) + '</th><th style="text-align:left;padding:.4em;">' + escapeHtml(configText('config.user', 'User')) + '</th><th style="text-align:left;padding:.4em;">' + escapeHtml(configText('config.earned_at', 'Earned at')) + '</th><th style="text-align:left;padding:.4em;">' + escapeHtml(configText('config.source', 'Source')) + '</th>';
                         html += '</tr></thead><tbody>';
                         report.Items.forEach(function (it) {
                             html += '<tr style="border-bottom:1px solid rgba(255,255,255,.06);">';
@@ -1037,20 +1036,20 @@
                         table.style.display = 'block';
                         cleanupBtn.style.display = 'inline-block';
                     }).catch(function (e) {
-                        summary.textContent = 'Audit failed: ' + (e.message || e);
+                        summary.textContent = configText('config.audit_failed', 'Audit failed: ') + (e.message || e);
                     });
                 },
 
                 runCleanup: function () {
                     var report = AchievementBadgesConfig._lastAuditReport;
                     if (!report || !report.Items || !report.Items.length) {
-                        document.getElementById('CleanupStatus').textContent = 'Run an audit first.';
+                        document.getElementById('CleanupStatus').textContent = configText('config.audit_first', 'Run an audit first.');
                         return;
                     }
-                    if (!confirm('This will clear ' + report.Items.length + ' badge unlock(s) across affected users. Re-earnable organically. Continue?')) return;
+                    if (!confirm(formatConfigText(configText('config.cleanup_confirm', 'Clear {count} badge unlocks? Users can earn these badges again.'), { count: report.Items.length }))) return;
 
                     var status = document.getElementById('CleanupStatus');
-                    status.textContent = 'Cleaning up...';
+                    status.textContent = configText('config.cleaning', 'Cleaning up...');
                     var headers = this.getAuthHeaders();
                     headers['Content-Type'] = 'application/json';
                     var payload = report.Items.map(function (it) { return { BadgeId: it.BadgeId, UserId: it.UserId }; });
@@ -1063,11 +1062,11 @@
                         if (!r.ok) throw new Error('HTTP ' + r.status);
                         return r.json();
                     }).then(function (result) {
-                        status.textContent = '✓ Cleared ' + result.cleared + ' of ' + result.requested + ' requested unlocks. Affected users may need to re-load their profile.';
+                        status.textContent = formatConfigText(configText('config.cleanup_result', '✓ Cleared {cleared} of {requested} requested unlocks. Affected users may need to reload their profile.'), { cleared: result.cleared, requested: result.requested });
                         document.getElementById('CleanupBtn').style.display = 'none';
                         AchievementBadgesConfig._lastAuditReport = null;
                     }).catch(function (e) {
-                        status.textContent = 'Cleanup failed: ' + (e.message || e);
+                        status.textContent = configText('config.cleanup_failed', 'Cleanup failed: ') + (e.message || e);
                     });
                 }
             };
@@ -1112,15 +1111,16 @@
                 // [issue #115] The same text field carries a genre, a platform
                 // tag or a studio name depending on the metric; say which.
                 var wording = {
-                    platform: ['Platform tag', 'The platform tag JellyEmu puts on the game (case-insensitive), e.g. SNES or SegaGenesis.', 'e.g. SNES'],
-                    studio: ['Developer or publisher', 'A studio name as it appears on the game (case-insensitive), e.g. Nintendo.', 'e.g. Capcom']
+                    platform: [configText('config.platform_tag', 'Platform tag'), configText('config.platform_tag_desc', 'The platform tag JellyEmu puts on the game (case-insensitive), e.g. SNES or SegaGenesis.'), configText('config.platform_example', 'e.g. SNES')],
+                    studio: [configText('config.studio', 'Developer or publisher'), configText('config.studio_desc', 'A studio name as it appears on the game (case-insensitive), e.g. Nintendo.'), configText('config.studio_example', 'e.g. Capcom')]
                 }[param];
                 var text = document.getElementById('NewBadgeParam');
                 [[label, 'textContent', 0], [desc, 'textContent', 1], [text, 'placeholder', 2]].forEach(function (slot) {
                     var el = slot[0];
                     if (!el) return;
                     if (el._abDefault === undefined) { el._abDefault = el[slot[1]]; }
-                    el[slot[1]] = wording ? wording[slot[2]] : el._abDefault;
+                    var key = el.dataset.abConfigText || el.dataset.abConfigPlaceholder;
+                    el[slot[1]] = wording ? wording[slot[2]] : configText(key, el._abDefault);
                 });
 
                 if (text) {
@@ -1132,7 +1132,7 @@
                 var results = document.getElementById('NewBadgeTargetResults');
                 if (!isTarget) {
                     if (search) { search.value = ''; }
-                    if (results) { results.innerHTML = '<option value="">Type to search&hellip;</option>'; }
+                    if (results) { results.innerHTML = '<option value="">' + escapeHtml(configText('config.type_search', configText('config.type_search', 'Type to search…'))) + '</option>'; }
                     return;
                 }
 
@@ -1148,16 +1148,54 @@
                 }
             }
 
+            function loadConfigTranslations(page) {
+                var api = AchievementBadgesConfig;
+                var base = 'Plugins/AchievementBadges/';
+                var options = { headers: api.getAuthHeaders(), credentials: 'same-origin' };
+                return fetch(api.getApiUrl(base + 'public-config'), options)
+                    .then(function (response) { return response.ok ? response.json() : {}; })
+                    .then(function (config) {
+                        var lang = String(config.DefaultLanguage || config.defaultLanguage || 'ru').toLowerCase();
+                        return fetch(api.getApiUrl(base + 'translations/' + encodeURIComponent(lang)), options);
+                    })
+                    .then(function (response) { return response.ok ? response.json() : {}; })
+                    .then(function (strings) {
+                        configTranslations = strings;
+                        page.querySelectorAll('[data-ab-config-text]').forEach(function (element) {
+                            if (element._abOriginalText === undefined) element._abOriginalText = element.textContent.trim();
+                            element.textContent = configText(element.dataset.abConfigText, element._abOriginalText);
+                        });
+                        page.querySelectorAll('[data-ab-config-placeholder]').forEach(function (element) {
+                            if (element._abOriginalPlaceholder === undefined) element._abOriginalPlaceholder = element.placeholder;
+                            element.placeholder = configText(element.dataset.abConfigPlaceholder, element._abOriginalPlaceholder);
+                        });
+                    })
+                    .catch(function () {});
+            }
+
+            var configTranslations = {};
+            function configText(key, fallback) {
+                return Object.prototype.hasOwnProperty.call(configTranslations, key) ? configTranslations[key] : fallback;
+            }
+
+            function formatConfigText(template, values) {
+                return template.replace(/\{([a-z]+)\}/g, function (match, key) {
+                    return Object.prototype.hasOwnProperty.call(values, key) ? values[key] : match;
+                });
+            }
+
             document.querySelector('#AchievementBadgesConfigPage')
                 .addEventListener('pageshow', function () {
-                    AchievementBadgesConfig.load();
-                    AchievementBadgesConfig.loadCustomBadges();
+                    loadConfigTranslations(this).then(function () {
+                        AchievementBadgesConfig.load();
+                        AchievementBadgesConfig.loadCustomBadges();
+                        toggleBadgeParamRow();
+                    });
                     var m = document.getElementById('NewBadgeMetric');
                     if (m && !m._abParamWired) {
                         m.addEventListener('change', toggleBadgeParamRow);
                         m._abParamWired = true;
                     }
-                    toggleBadgeParamRow();
                 });
         </script>
     </div>

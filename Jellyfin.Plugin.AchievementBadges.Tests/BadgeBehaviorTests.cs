@@ -145,7 +145,7 @@ public class BadgeBehaviorTests : IDisposable
     public void NavigationIntegrationTranslations_ArePresentInEveryUiLocale()
     {
         var assembly = typeof(Plugin).Assembly;
-        var locales = new[] { "en", "de", "fr", "es", "it", "nl", "pt", "zh", "ja" };
+        var locales = new[] { "en", "de", "fr", "es", "it", "nl", "pt", "ru", "zh", "ja" };
         var keys = new[]
         {
             "settings.navigation_integrations",
@@ -177,6 +177,39 @@ public class BadgeBehaviorTests : IDisposable
                 Assert.True(document.RootElement.TryGetProperty(key, out _), $"Missing {key} in {locale}.json");
             }
         }
+    }
+
+    [Fact]
+    public void RussianLocalizesEveryBuiltInBadge()
+    {
+        foreach (var badge in AchievementDefinitions.All)
+        {
+            var (title, description) = BadgeLocalizer.Lookup(badge.Id, "ru");
+            Assert.False(string.IsNullOrWhiteSpace(title), $"Missing title for {badge.Id}");
+            Assert.False(string.IsNullOrWhiteSpace(description), $"Missing description for {badge.Id}");
+        }
+    }
+
+    [Fact]
+    public void BadgeLanguageOverrideUsesOriginalTextAndPreservesSpoilers()
+    {
+        _badges.SaveUserPreferences(UserId, new UserNotificationPreferences
+        {
+            Language = "ru",
+            SpoilerMode = true
+        });
+
+        var definition = Assert.Single(AchievementDefinitions.All, badge => badge.Id == "first-contact");
+        var english = Assert.Single(_badges.GetBadgesForUser(UserId, "en"), badge => badge.Id == definition.Id);
+        var russian = Assert.Single(_badges.GetBadgesForUser(UserId, "ru"), badge => badge.Id == definition.Id);
+
+        Assert.Equal(definition.Title, english.Title);
+        Assert.Equal(BadgeLocalizer.Lookup(definition.Id, "ru").title, russian.Title);
+        Assert.Equal("???", russian.Description);
+
+        var hidden = Assert.Single(_badges.GetBadgesForUser(UserId, "ru"), badge => badge.Id == "hidden-first-anniversary");
+        Assert.Equal("???", hidden.Title);
+        Assert.Equal("Скрытое достижение. Продолжайте смотреть, чтобы открыть его.", hidden.Description);
     }
 
     // ============================================================

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{language}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Achievement Profile Card</title>
+<title>{{label:profile_card.title|Achievement Profile Card}}</title>
 <style>
   /* Retro Xbox 360 "Metro" dashboard skin (2011 era): a flat bento tile
      grid, the signature solid-green COMPLETE tile, Gamerscore treatment.
@@ -100,7 +100,7 @@
 </head>
 <body class="{{bodyClass}}">
 {{bgLayerHtml}}
-  <a class="ab-back-btn" href="{{root}}web/index.html#/achievements" aria-label="Back to Jellyfin">
+  <a class="ab-back-btn" href="{{root}}web/index.html#/achievements" aria-label="{{label:profile_card.back|Back to Jellyfin}}">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
   </a>
 
@@ -110,31 +110,31 @@
       <div class="hid">
         <div class="tag">{{userName}}</div>
         <div class="ctitle">{{customTitle}}</div>
-        <div class="rank">Rank&nbsp;&nbsp;{{tierName}}</div>
-        <div class="gs"><span class="gi">G</span><span class="num">{{score}}</span><span class="u">Gamerscore</span></div>
+        <div class="rank">{{label:profile_card.rank|Rank}}&nbsp;&nbsp;{{tierName}}</div>
+        <div class="gs"><span class="gi">G</span><span class="num">{{score}}</span><span class="u">{{label:profile_card.gamerscore|Gamerscore}}</span></div>
       </div>
     </div>
     <div class="tile comp">
       <div class="big">{{percentage}}%</div>
-      <div class="k">Complete</div>
-      <div class="sub">{{unlocked}} / {{total}} badges</div>
+      <div class="k">{{label:profile_card.completion|Complete}}</div>
+      <div class="sub">{{unlocked}} / {{total}} {{label:profile_card.badge_label|badges}}</div>
     </div>
 
     <div class="statband">
-      <div class="stat"><div class="v">{{currentStreak}}</div><div class="l">Day streak</div></div>
-      <div class="stat"><div class="v">{{bestStreak}}</div><div class="l">Best streak</div></div>
-      <div class="stat"><div class="v">{{recapMovies}}</div><div class="l">Films 30d</div></div>
-      <div class="stat"><div class="v">{{recapEpisodes}}</div><div class="l">Eps 30d</div></div>
-      <div class="stat"><div class="v">{{recapUnlocks}}</div><div class="l">Unlocks 30d</div></div>
+      <div class="stat"><div class="v">{{currentStreak}}</div><div class="l">{{label:profile_card.day_streak|Day streak}}</div></div>
+      <div class="stat"><div class="v">{{bestStreak}}</div><div class="l">{{label:profile_card.best_streak|Best streak}}</div></div>
+      <div class="stat"><div class="v">{{recapMovies}}</div><div class="l">{{label:profile_card.recent_films|Films 30d}}</div></div>
+      <div class="stat"><div class="v">{{recapEpisodes}}</div><div class="l">{{label:profile_card.recent_episodes|Eps 30d}}</div></div>
+      <div class="stat"><div class="v">{{recapUnlocks}}</div><div class="l">{{label:profile_card.recent_unlocks|Unlocks 30d}}</div></div>
     </div>
 
     <div class="tile prog">
-      <div class="top"><span>Rank progress</span><span><b>{{nextTierLabel}}</b></span></div>
+      <div class="top"><span>{{label:profile_card.rank_progress|Rank progress}}</span><span><b>{{nextTierLabel}}</b></span></div>
       <div class="bar"><div class="fill"></div></div>
     </div>
 
     <div class="tile ach">
-      <div class="h">Equipped</div>
+      <div class="h">{{label:profile_card.equipped|Equipped}}</div>
       <div class="eq {{frameClass}}">{{equippedHtml}}</div>
     </div>
   </div></div>

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Claims;
+using Jellyfin.Plugin.AchievementBadges.Configuration;
 using Jellyfin.Plugin.AchievementBadges.Helpers;
 using Jellyfin.Plugin.AchievementBadges.Models;
 using Jellyfin.Plugin.AchievementBadges.Services;
@@ -318,16 +319,7 @@ public class AchievementBadgesController : ControllerBase
     [ProducesResponseType(typeof(List<AchievementBadge>), StatusCodes.Status200OK)]
     public ActionResult<List<AchievementBadge>> GetBadgesForUser([FromRoute] string userId, [FromQuery] string? lang = null)
     {
-        var badges = _badgeService.GetBadgesForUser(userId);
-        // [v2.1.0] Localize the returned clones (CloneBadge — safe, not the
-        // stored objects) when the caller passes ?lang=. The admin page's
-        // badge grid + equipped showcase pass the picker language so titles/
-        // descriptions match the rest of the UI instead of staying English.
-        if (!string.IsNullOrWhiteSpace(lang))
-        {
-            foreach (var b in badges) Helpers.BadgeLocalizer.Localize(b, lang);
-        }
-        return Ok(badges);
+        return Ok(_badgeService.GetBadgesForUser(userId, lang));
     }
 
     [HttpGet("users/{userId}/badge/{badgeId}")]
@@ -519,15 +511,7 @@ public class AchievementBadgesController : ControllerBase
     [ProducesResponseType(typeof(List<AchievementBadge>), StatusCodes.Status200OK)]
     public ActionResult<List<AchievementBadge>> GetEquipped([FromRoute] string userId, [FromQuery] string? lang = null)
     {
-        var badges = _badgeService.GetEquippedBadges(userId);
-        // [v2.1.0] Localize equipped/pinned badge clones too (fixes the
-        // showcase strip showing English names while the picker is set to
-        // another language).
-        if (!string.IsNullOrWhiteSpace(lang))
-        {
-            foreach (var b in badges) Helpers.BadgeLocalizer.Localize(b, lang);
-        }
-        return Ok(badges);
+        return Ok(_badgeService.GetEquippedBadges(userId, lang));
     }
 
     // ---------- Friends --------------------------------------------
@@ -1283,7 +1267,7 @@ public class AchievementBadgesController : ControllerBase
         // payload can't bloat the on-disk profile with megabytes of attacker-
         // supplied data. (The ASP.NET request body limit still caps total
         // size, but these are the fields we actually round-trip into JSON.)
-        var allowedLangs = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "default", "en", "fr", "es", "de", "it", "nl", "pt", "zh", "ja" };
+        var allowedLangs = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "default", "en", "fr", "es", "de", "it", "nl", "pt", "ru", "zh", "ja" };
         prefs.Language = string.IsNullOrWhiteSpace(prefs.Language) || !allowedLangs.Contains(prefs.Language)
             ? "default" : prefs.Language.ToLowerInvariant();
 
@@ -1324,7 +1308,8 @@ public class AchievementBadgesController : ControllerBase
         page = Math.Max(1, page);
         pageSize = Math.Clamp(pageSize, 1, 200);
         var requestingUserId = User.FindFirst("Jellyfin-UserId")?.Value;
-        return Ok(_badgeService.GetActivityFeed(page, pageSize, userId, requestingUserId));
+        var language = requestingUserId is null ? "en" : _badgeService.GetUserPreferences(requestingUserId).Language;
+        return Ok(_badgeService.GetActivityFeed(page, pageSize, userId, requestingUserId, language));
     }
 
     [HttpGet("users/{userId}/check-milestones")]
@@ -1587,6 +1572,10 @@ public class AchievementBadgesController : ControllerBase
         // the tab has no X-Emby-Token).
         try
         {
+            var language = BadgeLocalizer.NormalizeLang(_badgeService.GetUserPreferences(userId).Language);
+            string CardText(string key, string fallback) => UiLocalizer.Text(language, key, fallback);
+            string RankName(string name) => CardText("rank." + name.ToLowerInvariant(), name);
+
             var summary = _badgeService.GetSummary(userId);
             var summaryType = summary.GetType();
             int score = (int)(summaryType.GetProperty("Score")?.GetValue(summary) ?? 0);
@@ -1604,7 +1593,8 @@ public class AchievementBadgesController : ControllerBase
                 $"<span class=\"badge-chip\">{System.Net.WebUtility.HtmlEncode(b.Title)}</span>"));
             if (string.IsNullOrWhiteSpace(equippedHtml))
             {
-                equippedHtml = "<span class=\"tier\">No badges equipped.</span>";
+                equippedHtml = $"<span class=\"tier\">{System.Net.WebUtility.HtmlEncode(
+                    CardText("profile_card.empty", "No badges equipped."))}</span>";
             }
 
             // [issue #42] Shop bling the owner equipped: custom title and badge
@@ -1654,10 +1644,16 @@ public class AchievementBadgesController : ControllerBase
 
             // {{root}} goes first, before any value that came from a user
             // can carry the token into the page.
-            content = content
+            var nextTierLabel = next is null
+                ? CardText("achievements.max_rank", "Max rank")
+                : CardText("profile_card.points_to_rank", "{points} to {rank}")
+                    .Replace("{points}", (next.MinScore - score).ToString(System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal)
+                    .Replace("{rank}", RankName(next.Name), StringComparison.Ordinal);
+            content = UiLocalizer.TranslateLabels(content, language)
+                .Replace("{{language}}", language)
                 .Replace("{{root}}", root)
                 .Replace("{{userId}}", System.Net.WebUtility.HtmlEncode(userId))
-                .Replace("{{userName}}", System.Net.WebUtility.HtmlEncode(string.IsNullOrWhiteSpace(cardUserName) ? "Jellyfin user" : cardUserName))
+                .Replace("{{userName}}", System.Net.WebUtility.HtmlEncode(string.IsNullOrWhiteSpace(cardUserName) ? CardText("profile_card.user", "Jellyfin user") : cardUserName))
                 .Replace("{{userInitial}}", System.Net.WebUtility.HtmlEncode(
                     (string.IsNullOrWhiteSpace(cardUserName) ? "?" : char.ToUpperInvariant(cardUserName.Trim()[0]).ToString())))
                 .Replace("{{score}}", score.ToString("#,0", System.Globalization.CultureInfo.InvariantCulture))
@@ -1666,10 +1662,10 @@ public class AchievementBadgesController : ControllerBase
                 .Replace("{{percentage}}", percentage.ToString("0.#"))
                 .Replace("{{bestStreak}}", bestStreak.ToString())
                 .Replace("{{currentStreak}}", currentStreak.ToString())
-                .Replace("{{tierName}}", System.Net.WebUtility.HtmlEncode(tier.Name))
+                .Replace("{{tierName}}", System.Net.WebUtility.HtmlEncode(RankName(tier.Name)))
                 .Replace("{{tierColor}}", System.Net.WebUtility.HtmlEncode(tier.Color))
                 .Replace("{{progressToNext}}", progress.ToString())
-                .Replace("{{nextTierLabel}}", System.Net.WebUtility.HtmlEncode(next is null ? "Max rank" : $"{next.MinScore - score} to {next.Name}"))
+                .Replace("{{nextTierLabel}}", System.Net.WebUtility.HtmlEncode(nextTierLabel))
                 .Replace("{{recapMovies}}", recapMovies.ToString())
                 .Replace("{{recapEpisodes}}", recapEpisodes.ToString())
                 .Replace("{{recapUnlocks}}", recapUnlocks.ToString())
@@ -2594,7 +2590,7 @@ public class AchievementBadgesController : ControllerBase
             ForcePrivacyMode = c?.ForcePrivacyMode ?? false,
             ForceSpoilerMode = c?.ForceSpoilerMode ?? false,
             ForceExtremeSpoilerMode = c?.ForceExtremeSpoilerMode ?? false,
-            DefaultLanguage = c?.DefaultLanguage ?? "en",
+            DefaultLanguage = c?.DefaultLanguage ?? PluginConfiguration.DefaultUiLanguage,
             CustomXboxLogoSvg = c?.CustomXboxLogoSvg ?? "",
             ForceHideEquippedShowcase = c?.ForceHideEquippedShowcase ?? false,
             FriendsEnabled = c?.FriendsEnabled ?? true,
@@ -2647,7 +2643,7 @@ public class AchievementBadgesController : ControllerBase
             RestrictBadgeVisibility = c?.RestrictBadgeVisibility ?? false,
             DisabledBadgeCategories = c?.DisabledBadgeCategories ?? new List<string>(),
             WelcomeMessage = c?.WelcomeMessage ?? "",
-            DefaultLanguage = c?.DefaultLanguage ?? "en",
+            DefaultLanguage = c?.DefaultLanguage ?? PluginConfiguration.DefaultUiLanguage,
             TracearrUrl = c?.TracearrUrl ?? "",
             TracearrApiToken = c?.TracearrApiToken ?? "",
             CustomXboxLogoSvg = c?.CustomXboxLogoSvg ?? "",
@@ -2698,7 +2694,7 @@ public class AchievementBadgesController : ControllerBase
         public bool RestrictBadgeVisibility { get; set; } = false;
         public List<string> DisabledBadgeCategories { get; set; } = new();
         public string WelcomeMessage { get; set; } = "";
-        public string DefaultLanguage { get; set; } = "en";
+        public string DefaultLanguage { get; set; } = PluginConfiguration.DefaultUiLanguage;
 
         // [issue #45] Empty either field disables the Tracearr pass.
         public string TracearrUrl { get; set; } = "";
@@ -2769,10 +2765,10 @@ public class AchievementBadgesController : ControllerBase
         config.RestrictBadgeVisibility = request.RestrictBadgeVisibility;
         config.DisabledBadgeCategories = request.DisabledBadgeCategories ?? new();
         config.WelcomeMessage = request.WelcomeMessage ?? "";
-        // Only accept known language codes; default to "en".
-        var lang = (request.DefaultLanguage ?? "en").ToLowerInvariant();
-        var allowedLangs = new HashSet<string> { "en", "fr", "es", "de", "it", "nl", "pt", "zh", "ja" };
-        if (!allowedLangs.Contains(lang)) lang = "en";
+        // Only accept known language codes.
+        var lang = (request.DefaultLanguage ?? PluginConfiguration.DefaultUiLanguage).ToLowerInvariant();
+        var allowedLangs = new HashSet<string> { "en", "fr", "es", "de", "it", "nl", "pt", "ru", "zh", "ja" };
+        if (!allowedLangs.Contains(lang)) lang = PluginConfiguration.DefaultUiLanguage;
         config.DefaultLanguage = lang;
         config.TracearrUrl = (request.TracearrUrl ?? "").Trim();
         config.TracearrApiToken = (request.TracearrApiToken ?? "").Trim();

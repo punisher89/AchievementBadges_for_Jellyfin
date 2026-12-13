@@ -147,8 +147,10 @@ public class PluginConfiguration : BasePluginConfiguration
     public string WelcomeMessage { get; set; } = "";
 
     // Default UI language when a user hasn't picked one. Supported:
-    // "en", "fr", "es", "de", "it", "nl", "pt", "zh", "ja".
-    public string DefaultLanguage { get; set; } = "en";
+    // "en", "fr", "es", "de", "it", "nl", "pt", "ru", "zh", "ja".
+    public string DefaultLanguage { get; set; } = DefaultUiLanguage;
+
+    internal const string DefaultUiLanguage = "ru";
 
     // [issue #43] Default achievements UI style for users who have not used the
     // Classic/Revamp toggle. "classic" or "revamp"; anything else is treated as
